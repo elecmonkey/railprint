@@ -104,15 +104,26 @@
       "url": "https://download.geofabrik.de/asia/china/china-latest.osm.pbf",
       "resolvedUrl": "https://download.geofabrik.de/asia/china/china-261122.osm.pbf",
       "path": "osm/china-latest.osm.pbf",
-      "bytes": 1641484332,
-      "sha256": "fe5b6faa61d73956b60f7735dca728e4e6a6a60f01335e36c88e051806775dbe",
-      "upstreamChecksum": {
-        "algorithm": "md5",
-        "value": "3318d588a160f626bc99826e1a7c3f59"
-      },
+      "bytes": 1649263609,
+      "sha256": "5f0b67dc7cd3e5ee14283dc0ab9c23d9a5d7a508e64f3d1ddf75fd2c3aa3717f",
       "etag": "\"61d7102c-660e5edadc22a\"",
       "lastModified": "Sun, 22 Nov 2026 23:35:11 GMT",
-      "fetchedAt": "2026-11-23T12:00:45.965Z"
+      "fetchedAt": "2026-11-23T12:00:45.965Z",
+      "osmUpdate": {
+        "base": {
+          "resolvedUrl": "https://download.geofabrik.de/asia/china/china-261122.osm.pbf",
+          "bytes": 1641484332,
+          "sha256": "fe5b6faa61d73956b60f7735dca728e4e6a6a60f01335e36c88e051806775dbe",
+          "upstreamChecksum": {
+            "algorithm": "md5",
+            "value": "3318d588a160f626bc99826e1a7c3f59"
+          },
+          "sequence": 4978
+        },
+        "sequence": 4984,
+        "timestamp": "2026-11-28T21:20:38Z",
+        "updatedAt": "2026-11-29T09:56:30.268Z"
+      }
     },
     "osm-japan": {
       "id": "osm-japan",
