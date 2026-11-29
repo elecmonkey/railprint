@@ -88,8 +88,7 @@ pnpm sources verify [id...]
 - Add a source: add it to `sources.json`, fetch, verify, commit both files.
 - Refresh a source: `fetch <id> --force`, verify, rebuild derived data, commit.
 - Proxy: run with `NODE_USE_ENV_PROXY=1` and `HTTPS_PROXY`; no proxy code.
-- Update an OSM extract incrementally: `pnpm osm update [id]` (default `osm-china`), then `pnpm osm extract` and `pnpm match`. A full `fetch --force` resets it to a fresh download.
-- `pnpm match` must end with every line `confirmed`. Lines that turn `review` or `failed` after an update need the author's decision before `pnpm match confirm <id>`; never confirm them on your own.
-- After changing matching rules or updating OSM, run `pnpm match audit`: it re-routes confirmed lines and lists those that would change. Show the list to the author; do not re-confirm on your own.
+- For China OSM map updates, follow [`update-map`](.agents/skills/update-map/SKILL.md). An authorized refresh includes verified repairs that preserve the ridden route. Ask the author when the evidence leaves a meaningful route choice.
+- Before publishing, `pnpm match` must report every line as `confirmed`. Run `pnpm match audit` after an OSM refresh or a change to matching rules. A new route suggested by the audit needs evidence before adoption and author approval if it changes the ridden route.
 - After `pnpm match confirm`, run `pnpm release` and commit `data/catalog/` and `data/release/` together.
 - `pnpm release` also lists every Chinese character shown in `data/release/characters.txt`; the web build cuts Noto Sans SC down to it. After adding Chinese text to the web app, run `pnpm release` again and commit the list; a test fails while a character is missing. Local station names in `data/catalog/stations.json` also get a list per language (`characters.zh-HK.txt` for Noto Sans HK).
