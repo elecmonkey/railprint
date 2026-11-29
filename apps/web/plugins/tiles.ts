@@ -16,11 +16,13 @@ export function pluginTiles(layout: DataLayout, url: string): RsbuildPlugin {
     name: 'railprint-tiles',
     setup(api) {
       const dev = api.context.action === 'dev';
+      // Rstest compiles the tests through a dev server too; they draw no tiles.
+      const test = api.context.callerName === 'rstest';
       api.modifyRsbuildConfig(async (config, { mergeRsbuildConfig }) => {
         const { hash } = JSON.parse(
           await readFile(join(dir, 'version.json'), 'utf8'),
         ) as { hash: string };
-        if (dev)
+        if (dev && !test)
           await readFile(join(dist, 'tiles.json')).catch(() => {
             throw new Error(
               'No local terrain tiles in packages/tiles/dist; run `pnpm tiles`',

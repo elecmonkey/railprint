@@ -16,7 +16,9 @@ export function pluginFont(layout: DataLayout): RsbuildPlugin {
       const build = async () => {
         fonts = await buildFonts(layout);
       };
-      api.onBeforeStartDevServer(build);
+      // Rstest compiles the tests through a dev server too; they draw no text.
+      if (api.context.callerName !== 'rstest')
+        api.onBeforeStartDevServer(build);
       api.onBeforeBuild(build);
       api.onAfterBuild(async () => {
         for (const { license, licenseName } of fonts)
