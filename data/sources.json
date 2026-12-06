@@ -5,8 +5,8 @@
       "id": "osm-china",
       "title": "OpenStreetMap extract: China",
       "provider": "Geofabrik",
-      "url": "https://download.geofabrik.de/asia/china/china-latest.osm.pbf",
-      "path": "osm/china-latest.osm.pbf",
+      "url": "https://download.geofabrik.de/asia/china/china-261201.osm.pbf",
+      "path": "osm/china-261201.osm.pbf",
       "checksum": {
         "algorithm": "md5",
         "suffix": ".md5"
@@ -16,14 +16,14 @@
         "attribution": "© OpenStreetMap contributors",
         "url": "https://www.openstreetmap.org/copyright"
       },
-      "notes": "Railway infrastructure, stations, junctions and detailed rivers. 'latest' moves daily; the lock records the snapshot actually used."
+      "notes": "Railway infrastructure, stations, junctions and detailed rivers. Pinned to a monthly (1st of month) snapshot, which Geofabrik retains long-term."
     },
     {
       "id": "osm-south-korea",
       "title": "OpenStreetMap extract: South Korea",
       "provider": "Geofabrik",
-      "url": "https://download.geofabrik.de/asia/south-korea-latest.osm.pbf",
-      "path": "osm/south-korea-latest.osm.pbf",
+      "url": "https://download.geofabrik.de/asia/south-korea/south-korea-261201.osm.pbf",
+      "path": "osm/south-korea-261201.osm.pbf",
       "checksum": {
         "algorithm": "md5",
         "suffix": ".md5"
@@ -34,14 +34,14 @@
         "url": "https://www.openstreetmap.org/copyright"
       },
       "optional": true,
-      "notes": "Reserved for a future Korean railway layer."
+      "notes": "Reserved for a future Korean railway layer. Pinned to a monthly (1st of month) snapshot."
     },
     {
       "id": "osm-japan",
       "title": "OpenStreetMap extract: Japan",
       "provider": "Geofabrik",
-      "url": "https://download.geofabrik.de/asia/japan-latest.osm.pbf",
-      "path": "osm/japan-latest.osm.pbf",
+      "url": "https://download.geofabrik.de/asia/japan/japan-261201.osm.pbf",
+      "path": "osm/japan-261201.osm.pbf",
       "checksum": {
         "algorithm": "md5",
         "suffix": ".md5"
@@ -52,7 +52,7 @@
         "url": "https://www.openstreetmap.org/copyright"
       },
       "optional": true,
-      "notes": "Reserved for a future JR layer."
+      "notes": "Reserved for a future JR layer. Pinned to a monthly (1st of month) snapshot."
     },
     {
       "id": "osm-land-polygons-simplified",

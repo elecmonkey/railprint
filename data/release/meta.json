@@ -1,20 +1,20 @@
 {
   "osm": {
     "source": "osm-china",
-    "sha256": "5f0b67dc7cd3e5ee14283dc0ab9c23d9a5d7a508e64f3d1ddf75fd2c3aa3717f",
-    "timestamp": "2026-11-28T21:20:38.000Z",
-    "sequence": 4984
+    "sha256": "3ad59625e05bef5b69ca89fdf69ff170991e6278f69bb0fbe86a5cc8d2800988",
+    "timestamp": "2026-12-01T20:58:13.000Z",
+    "sequence": 4987
   },
   "attribution": "© OpenStreetMap contributors",
   "license": "ODbL-1.0",
   "counts": {
     "lines": 180,
-    "stations": 2093,
+    "stations": 2094,
     "endpoints": 240,
     "lengthKm": 35644
   },
   "bytes": {
-    "lines": 3345681,
-    "stations": 461801
+    "lines": 3346111,
+    "stations": 462011
   }
 }
