@@ -16,8 +16,6 @@ export interface LockEntry {
   upstreamChecksum?: { algorithm: 'md5' | 'sha256'; value: string };
   etag?: string;
   lastModified?: string;
-  /** ISO time the download finished. */
-  fetchedAt: string;
   /**
    * Set when OSM change files were applied to the download. `bytes` and
    * `sha256` then describe the updated file; `base` the original download.
@@ -37,7 +35,6 @@ export interface OsmUpdate {
   sequence: number;
   /** OSM data timestamp of that sequence. */
   timestamp: string;
-  updatedAt: string;
 }
 
 export interface SourcesLock {

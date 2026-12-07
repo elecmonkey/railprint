@@ -53,7 +53,7 @@ async function main(): Promise<number> {
           status.state === 'mismatch'
             ? ` — ${status.reason}`
             : status.state === 'ok'
-              ? ` — ${(status.entry.bytes / 1048576).toFixed(1)} MiB, fetched ${status.entry.fetchedAt}`
+              ? ` — ${(status.entry.bytes / 1048576).toFixed(1)} MiB${status.entry.osmUpdate ? `, OSM ${status.entry.osmUpdate.timestamp}` : status.entry.lastModified ? `, ${status.entry.lastModified}` : ''}`
               : '';
         console.log(`${status.state.padEnd(8)} ${source.id}${flag}${detail}`);
       }

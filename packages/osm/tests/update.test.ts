@@ -97,7 +97,6 @@ test.skipIf(!hasOsmium)(
       bytes: readFileSync(file).length,
       sha256: await sha256File(file),
       upstreamChecksum: { algorithm: 'md5', value: 'abc' },
-      fetchedAt: '2026-01-01T00:00:00.000Z',
     };
     await recordLockEntry(lockFile, entry);
 

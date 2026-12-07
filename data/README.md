@@ -23,7 +23,7 @@ pnpm sources fetch osm-japan   # a single (optional) source
 pnpm sources verify            # re-hash local files against the lock
 ```
 
-`fetch` writes `sources.lock.json` after every completed file. A lock entry records the declared URL, the concrete URL after redirects (for example the dated snapshot behind Geofabrik's `*-latest`), size, sha256, the verified upstream checksum, ETag / Last-Modified and the download time. Commit the lock together with any data derived from those files.
+`fetch` writes `sources.lock.json` after every completed file. A lock entry records the declared URL, the concrete URL after redirects (for example the dated snapshot behind Geofabrik's `*-latest`), size, sha256, the verified upstream checksum and ETag / Last-Modified. Commit the lock together with any data derived from those files.
 
 ### Downloads and resume
 

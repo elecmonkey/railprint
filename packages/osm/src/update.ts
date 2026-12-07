@@ -154,7 +154,6 @@ export async function updateOsmSource(
       base,
       sequence: latest.sequence,
       timestamp: latest.timestamp,
-      updatedAt: new Date().toISOString(),
     },
   };
   await recordLockEntry(options.lockFile, next);

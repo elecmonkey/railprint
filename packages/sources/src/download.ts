@@ -26,8 +26,6 @@ export interface DownloadOptions {
   /** Base delay of the exponential retry backoff. */
   retryDelayMs?: number;
   userAgent?: string;
-  /** Injectable clock for deterministic lock timestamps in tests. */
-  now?: () => Date;
 }
 
 /** Non-2xx response. 4xx (except 429) is permanent and not retried. */
@@ -384,7 +382,6 @@ async function attemptDownload(
       ...(upstreamChecksum ? { upstreamChecksum } : {}),
       ...(etag ? { etag } : {}),
       ...(lastModified ? { lastModified } : {}),
-      fetchedAt: (options.now?.() ?? new Date()).toISOString(),
     };
   } finally {
     watch.done();

@@ -104,7 +104,6 @@ function source(path: string, checksum = true): SourceDefinition {
 
 const options = () => ({
   maxAttempts: 1,
-  now: () => new Date('2026-01-01T00:00:00Z'),
 });
 
 test('downloads, verifies md5 and records sha256', async () => {
@@ -120,7 +119,6 @@ test('downloads, verifies md5 and records sha256', async () => {
     sha256,
     etag: ETAG,
     upstreamChecksum: { algorithm: 'md5', value: md5 },
-    fetchedAt: '2026-01-01T00:00:00.000Z',
   });
 });
 

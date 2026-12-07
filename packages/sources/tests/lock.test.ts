@@ -11,7 +11,6 @@ const entry = (id: string) => ({
   path: id,
   bytes: 1,
   sha256: 'x',
-  fetchedAt: '2026-01-01T00:00:00.000Z',
 });
 
 test('concurrent recordLockEntry calls keep every entry', async () => {
