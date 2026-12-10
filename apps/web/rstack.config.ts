@@ -12,7 +12,7 @@ define.app(async () => {
   const layout = dataLayout();
   return {
     plugins: [
-      pluginReact(),
+      pluginReact({ reactCompiler: true }),
       pluginFont(layout),
       pluginTiles(layout, TILES_URL),
     ],
