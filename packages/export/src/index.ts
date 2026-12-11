@@ -1,7 +1,9 @@
 import { readFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
 import { join } from 'node:path';
-import { createCanvas } from '@napi-rs/canvas';
+import { createCanvas, GlobalFonts } from '@napi-rs/canvas';
 import { geoConicConformal, geoPath, type GeoProjection } from 'd3-geo';
+import { buildFonts, WEIGHTS } from '@railprint/font';
 import type { DataLayout } from '@railprint/layout';
 import {
   dataPoints,
@@ -62,16 +64,56 @@ export function fitFrame(
   return { projection, width, height, view: { center, pixelsPerDegree } };
 }
 
+/**
+ * `frame` grown so `box` ([left, top, right, bottom], e.g. the station names)
+ * keeps `padding` from every edge: the map keeps its scale and gains room
+ * on the sides that need it.
+ */
+export function growFrame(
+  frame: Frame,
+  box: [number, number, number, number],
+  padding: number,
+): Frame {
+  const left = Math.max(0, Math.ceil(padding - box[0]));
+  const top = Math.max(0, Math.ceil(padding - box[1]));
+  const right = Math.max(0, Math.ceil(box[2] + padding - frame.width));
+  const bottom = Math.max(0, Math.ceil(box[3] + padding - frame.height));
+  const [tx, ty] = frame.projection.translate();
+  const projection = geoConicConformal()
+    .parallels(PARALLELS)
+    .rotate(frame.projection.rotate())
+    .scale(frame.projection.scale())
+    .translate([tx + left, ty + top]);
+  return {
+    ...frame,
+    projection,
+    width: frame.width + left + right,
+    height: frame.height + top + bottom,
+  };
+}
+
 export interface ExportOptions {
   layout: DataLayout;
   theme: Theme;
-  /** Image width in CSS pixels; styles are sized as on screen at this width. */
+  /**
+   * Image width in CSS pixels; styles are sized as on screen at this width.
+   * Station names reaching past `padding` widen the image beyond it.
+   */
   width: number;
   /** Device pixels per CSS pixel. */
   scale: number;
   /** Room around the network, in CSS pixels. */
   padding: number;
   format: ImageFormat;
+  /**
+   * Draw stations and their names, in the web app's fonts (default false).
+   * Needs `pnpm font fetch`.
+   */
+  labels?: boolean;
+  /** Size of station names relative to the web app's (default 1). */
+  labelScale?: number;
+  /** Draw station symbols beside the names (default false). */
+  symbols?: boolean;
 }
 
 export type ImageFormat = 'webp' | 'jpg' | 'png';
@@ -89,6 +131,28 @@ export interface ExportResult {
   height: number;
 }
 
+/**
+ * Registers the web app's fonts with the canvas under the names the theme's
+ * font lists use: Geist for Latin, and Noto Sans SC and HK cut down to the
+ * characters of the release (packages/font), built afresh.
+ */
+async function registerFonts(layout: DataLayout): Promise<void> {
+  const weight = `${WEIGHTS.min} ${WEIGHTS.max}`;
+  for (const { family, font } of await buildFonts(layout))
+    if (!GlobalFonts.registerFromPath(font, family, { weight }))
+      throw new Error(`Could not load ${font}`);
+  // The Latin subset the web app loads first; station names use no other.
+  const geist = createRequire(import.meta.url).resolve(
+    '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2',
+  );
+  if (
+    !GlobalFonts.registerFromPath(geist, 'Geist Variable', {
+      weight: '100 900',
+    })
+  )
+    throw new Error(`Could not load ${geist}`);
+}
+
 const readJson = async <T>(path: string) =>
   JSON.parse(await readFile(path, 'utf8')) as T;
 
@@ -96,7 +160,8 @@ const readJson = async <T>(path: string) =>
 export async function renderExport(
   options: ExportOptions,
 ): Promise<ExportResult> {
-  const { layout, theme, scale } = options;
+  const { layout, theme, scale, labels = false } = options;
+  if (labels) await registerFonts(layout);
   const assets = join(layout.root, 'packages', 'basemap', 'assets');
   const data = prepareData(
     await readJson<LinesCollection>(join(layout.release, 'lines.geojson')),
@@ -108,7 +173,29 @@ export async function renderExport(
     await readJson<BasemapCollection>(join(assets, 'rivers.geojson')),
     await readJson<BasemapCollection>(join(assets, 'lakes.geojson')),
   );
-  const frame = fitFrame(dataPoints(data), options.width, options.padding);
+  let frame = fitFrame(dataPoints(data), options.width, options.padding);
+  const drawOptions = {
+    view: frame.view,
+    data,
+    theme,
+    basemap,
+    terrain: true,
+    basemapOpacity: theme.terrain.opacity,
+    places: labels,
+    labelScale: options.labelScale,
+    symbols: options.symbols ?? false,
+  };
+  if (labels) {
+    // Lay the names out once on a throwaway canvas to see how far they reach.
+    const { placesBox } = draw({
+      ...drawOptions,
+      context: createCanvas(1, 1).getContext('2d'),
+      width: frame.width,
+      height: frame.height,
+      projection: frame.projection,
+    });
+    if (placesBox) frame = growFrame(frame, placesBox, options.padding);
+  }
   const width = Math.round(frame.width * scale);
   const height = Math.round(frame.height * scale);
   if (options.format === 'webp' && Math.max(width, height) > WEBP_MAX)
@@ -134,20 +221,12 @@ export async function renderExport(
   ctx.putImageData(image, 0, 0);
   ctx.scale(scale, scale);
   draw({
+    ...drawOptions,
     context: ctx,
     width: frame.width,
     height: frame.height,
-    view: frame.view,
     projection: frame.projection,
     pixelRatio: scale,
-    data,
-    theme,
-    basemap,
-    terrain: true,
-    basemapOpacity: theme.terrain.opacity,
-    // No stations: their names would need the web app's Chinese font, which a canvas
-    // outside the browser cannot load the same way.
-    places: false,
   });
   const pixels = sharp(canvas.data(), {
     raw: { width, height, channels: 4 },

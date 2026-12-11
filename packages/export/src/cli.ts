@@ -16,6 +16,10 @@ with terrain, rivers and lakes, as an image fitted to the network.
   --theme <name>   light or dark (light)
   --out <file>     Output file; .webp, .jpg or .png sets the format
                    (data/cache/export/railprint-<theme>.webp)
+  --labels         Draw stations and their names in the web app's fonts
+                   (needs \`pnpm font fetch\`)
+  --label-scale <n>  Size of the names relative to the web app's (3)
+  --symbols        Draw station symbols, with the names beside them
 `;
 
 async function main(): Promise<number> {
@@ -25,6 +29,9 @@ async function main(): Promise<number> {
       scale: { type: 'string', default: '3' },
       theme: { type: 'string', default: 'light' },
       out: { type: 'string' },
+      labels: { type: 'boolean', default: false },
+      'label-scale': { type: 'string', default: '3' },
+      symbols: { type: 'boolean', default: false },
       help: { type: 'boolean', short: 'h', default: false },
     },
   });
@@ -34,8 +41,9 @@ async function main(): Promise<number> {
   }
   const width = Number(values.width);
   const scale = Number(values.scale);
+  const labelScale = Number(values['label-scale']);
   const theme = themes[values.theme as keyof typeof themes];
-  if (!(width > 0) || !(scale > 0) || !theme) {
+  if (!(width > 0) || !(scale > 0) || !(labelScale > 0) || !theme) {
     console.error(USAGE);
     return 1;
   }
@@ -57,6 +65,9 @@ async function main(): Promise<number> {
     scale,
     padding: 48,
     format,
+    labels: values.labels,
+    labelScale,
+    symbols: values.symbols,
   });
   await mkdir(dirname(out), { recursive: true });
   await writeFile(out, result.image);

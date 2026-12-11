@@ -18,23 +18,27 @@ import subsetFont from 'subset-font';
 const FONTS = [
   {
     source: 'noto-sans-sc',
+    family: 'Railprint SC',
     characters: 'characters.txt',
     file: 'railprint-sc.woff2',
   },
   {
     source: 'noto-sans-hk',
+    family: 'Railprint HK',
     characters: 'characters.zh-HK.txt',
     file: 'railprint-hk.woff2',
   },
 ] as const;
 
 /** Weights the web app uses (400–650), as a variable range. */
-const WEIGHTS = { min: 400, max: 700 };
+export const WEIGHTS = { min: 400, max: 700 };
 
 /** Copyright, licence description and licence URL, as the OFL asks. */
 const NAME_IDS = [0, 13, 14];
 
 export interface FontFiles {
+  /** The family name the theme's font lists use, e.g. Railprint SC. */
+  family: string;
   /** The cut-down font, in data/cache/font/. */
   font: string;
   /** Its licence text, to ship next to it. */
@@ -79,7 +83,7 @@ export async function buildFonts(layout: DataLayout): Promise<FontFiles[]> {
   const dir = join(layout.cache, 'font');
   await mkdir(dir, { recursive: true });
   const built: FontFiles[] = [];
-  for (const { source, characters, file } of FONTS) {
+  for (const { source, family, characters, file } of FONTS) {
     const text = (
       await readFile(join(layout.release, characters), 'utf8')
     ).trim();
@@ -93,6 +97,7 @@ export async function buildFonts(layout: DataLayout): Promise<FontFiles[]> {
       },
     );
     const files: FontFiles = {
+      family,
       font: join(dir, file),
       license: join(dir, `OFL-${source}.txt`),
       licenseName: `OFL-${source}.txt`,

@@ -14,7 +14,9 @@
     "test": "rs test"
   },
   "dependencies": {
+    "@fontsource-variable/geist": "catalog:",
     "@napi-rs/canvas": "catalog:",
+    "@railprint/font": "workspace:^",
     "@railprint/layout": "workspace:^",
     "@railprint/render": "workspace:^",
     "@railprint/style": "workspace:^",

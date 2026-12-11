@@ -83,6 +83,16 @@ export interface DrawOptions {
   pixelRatio?: number;
   /** Draw stations, their symbols and names (default true). */
   places?: boolean;
+  /**
+   * Size of station names, their gaps and halos relative to the screen's,
+   * for an image viewed smaller than drawn (default 1).
+   */
+  labelScale?: number;
+  /**
+   * Draw station symbols (default true). Without them names are centred on
+   * their stations.
+   */
+  symbols?: boolean;
 }
 
 /** What the reader is pointing at or has selected; ids from the release. */
@@ -100,6 +110,11 @@ export interface DrawStats {
   level: number;
   stations: number;
   labels: number;
+  /**
+   * [left, top, right, bottom] the drawn station symbols and names cover,
+   * halos included, in CSS pixels; undefined when there are none.
+   */
+  placesBox?: [number, number, number, number];
 }
 
 /** Zoom thresholds in pixels per degree. */
@@ -190,6 +205,8 @@ export function draw({
   projection: flat,
   pixelRatio = 1,
   places = true,
+  labelScale = 1,
+  symbols = true,
 }: DrawOptions): DrawStats {
   const projection = flat ?? createProjection(view, width, height);
   const path = geoPath(projection, ctx as unknown as CanvasRenderingContext2D);
@@ -287,7 +304,9 @@ export function draw({
     label: boolean;
   }[] = [];
   for (const s of places ? data.stations : []) {
-    const { symbol, label } = stationDisplay(s, ppd, stations, highlight);
+    const display = stationDisplay(s, ppd, stations, highlight);
+    const symbol = symbols && display.symbol;
+    const { label } = display;
     if ((!symbol && !label) || !visible(s)) continue;
     const p = projection(s.coordinates);
     if (
@@ -336,6 +355,9 @@ export function draw({
     x: number;
     y: number;
   };
+  const labelSize = LABEL_SIZE * labelScale;
+  const sublabelSize = SUBLABEL_SIZE * labelScale;
+  const halo = 3 * labelScale;
   const boxes: [number, number, number, number][] = [];
   const names: { s: RenderStation; texts: Text[] }[] = [];
   for (const { x, y, s, symbol, label } of placed) {
@@ -344,31 +366,32 @@ export function draw({
     const rows = [
       {
         text: name,
-        font: `500 ${LABEL_SIZE}px ${(lang && theme.localFonts[lang]) || theme.font}`,
-        size: LABEL_SIZE,
+        font: `500 ${labelSize}px ${(lang && theme.localFonts[lang]) || theme.font}`,
+        size: labelSize,
         muted: false,
       },
       ...(zh
         ? [
             {
               text: zh,
-              font: `500 ${SUBLABEL_SIZE}px ${theme.font}`,
-              size: SUBLABEL_SIZE,
+              font: `500 ${sublabelSize}px ${theme.font}`,
+              size: sublabelSize,
               muted: true,
             },
           ]
         : []),
     ];
-    const height = rows.reduce((sum, r) => sum + r.size, 0) + rows.length - 1;
+    const height =
+      rows.reduce((sum, r) => sum + r.size, 0) + (rows.length - 1) * labelScale;
     let top = y - height / 2;
     const texts: Text[] = [];
     for (const row of rows) {
       ctx.font = row.font;
       const w = ctx.measureText(row.text).width;
       // Beside the symbol, or centred on the station when there is none.
-      const left = symbol ? x + 6 : x - w / 2;
+      const left = symbol ? x + 6 * labelScale : x - w / 2;
       texts.push({ ...row, x: left, y: top + row.size / 2 });
-      top += row.size + 1;
+      top += row.size + labelScale;
     }
     const lefts = texts.map((t) => t.x);
     const right = Math.max(
@@ -393,6 +416,26 @@ export function draw({
     names.push({ s, texts });
   }
 
+  let placesBox: [number, number, number, number] | undefined;
+  const cover = (x0: number, y0: number, x1: number, y1: number) => {
+    placesBox = placesBox
+      ? [
+          Math.min(placesBox[0], x0),
+          Math.min(placesBox[1], y0),
+          Math.max(placesBox[2], x1),
+          Math.max(placesBox[3], y1),
+        ]
+      : [x0, y0, x1, y1];
+  };
+  for (const [x0, y0, x1, y1] of boxes)
+    cover(x0 - halo / 2, y0 - halo / 2, x1 + halo / 2, y1 + halo / 2);
+  for (const { x, y, s, symbol } of placed) {
+    if (!symbol) continue;
+    // With its outline; the selected station's glow is left out.
+    const r = radius(s) + 1;
+    cover(x - r, y - r, x + r, y + r);
+  }
+
   // Lines: one path per category, drawn bottom to top.
   ctx.lineJoin = 'round';
   ctx.lineCap = 'round';
@@ -414,7 +457,7 @@ export function draw({
   // A faded station still hides the lines under it, as a solid one does:
   // cut its symbol and name out of what is drawn so far, refill the cut
   // with the sea when there is no terrain layer to show through, then draw
-  // it see-through. Export draws terrain on this canvas, but no stations.
+  // it see-through. Export draws terrain on this canvas, but selects nothing.
   const faded = (s: RenderStation) => stationAlpha(s, highlight) < 1;
   if (placed.some((p) => faded(p.s))) {
     ctx.save();
@@ -426,7 +469,7 @@ export function draw({
       ctx.fill();
       ctx.stroke();
     }
-    ctx.lineWidth = 3;
+    ctx.lineWidth = halo;
     for (const { s, texts } of names) {
       if (!faded(s)) continue;
       for (const { text, font, x, y } of texts) {
@@ -528,7 +571,7 @@ export function draw({
     ctx.stroke();
   }
 
-  ctx.lineWidth = 3;
+  ctx.lineWidth = halo;
   for (const { s, texts } of names) {
     ctx.globalAlpha = stationAlpha(s, highlight);
     for (const { text, font, muted, x, y } of texts) {
@@ -542,5 +585,5 @@ export function draw({
   ctx.globalAlpha = 1;
 
   ctx.restore();
-  return { level, stations: placed.length, labels: names.length };
+  return { level, stations: placed.length, labels: names.length, placesBox };
 }

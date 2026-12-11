@@ -321,9 +321,15 @@ importers:
 
   packages/export:
     dependencies:
+      '@fontsource-variable/geist':
+        specifier: 'catalog:'
+        version: 5.3.0
       '@napi-rs/canvas':
         specifier: 'catalog:'
         version: 1.2.1
+      '@railprint/font':
+        specifier: workspace:^
+        version: link:../font
       '@railprint/layout':
         specifier: workspace:^
         version: link:../layout
