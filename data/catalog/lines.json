@@ -3423,6 +3423,24 @@
         "fixedRelations": true,
         "confirmed": "2026-11-24"
       }
+    },
+    {
+      "id": "穗深城际/东莞西-虎门东",
+      "name": "穗深城际",
+      "from": "东莞西",
+      "to": "虎门东",
+      "category": "emu",
+      "osm": {
+        "from": "node/7056577695",
+        "to": "node/7063140906",
+        "relations": [
+          {
+            "id": 6956265,
+            "name": "穗深城际铁路 Guangzhou-Shenzhen Intercity Railway"
+          }
+        ],
+        "confirmed": "2026-12-12"
+      }
     }
   ]
 }

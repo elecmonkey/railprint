@@ -8,13 +8,13 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "ODbL-1.0",
   "counts": {
-    "lines": 176,
-    "stations": 2124,
-    "endpoints": 235,
-    "lengthKm": 36591
+    "lines": 177,
+    "stations": 2130,
+    "endpoints": 237,
+    "lengthKm": 36617
   },
   "bytes": {
-    "lines": 3408174,
-    "stations": 468686
+    "lines": 3412962,
+    "stations": 470010
   }
 }
