@@ -9,12 +9,12 @@
   "license": "ODbL-1.0",
   "counts": {
     "lines": 177,
-    "stations": 2130,
+    "stations": 2134,
     "endpoints": 237,
-    "lengthKm": 36617
+    "lengthKm": 36641
   },
   "bytes": {
-    "lines": 3412962,
-    "stations": 470010
+    "lines": 3415829,
+    "stations": 470895
   }
 }
