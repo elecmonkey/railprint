@@ -526,7 +526,7 @@
       "name": "青盐线",
       "from": "青岛北",
       "to": "董集",
-      "category": "emu",
+      "category": "conventional",
       "osm": {
         "from": "node/8081624907",
         "to": "node/4050153585",
