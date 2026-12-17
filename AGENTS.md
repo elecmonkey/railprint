@@ -92,3 +92,7 @@ pnpm sources verify [id...]
 - Before publishing, `pnpm match` must report every line as `confirmed`. Run `pnpm match audit` after an OSM refresh or a change to matching rules. A new route suggested by the audit needs evidence before adoption and author approval if it changes the ridden route.
 - After `pnpm match confirm`, run `pnpm release` and commit `data/catalog/` and `data/release/` together.
 - `pnpm release` also lists every Chinese character shown in `data/release/characters.txt`; the web build cuts Noto Sans SC down to it. After adding Chinese text to the web app, run `pnpm release` again and commit the list; a test fails while a character is missing. Local station names in `data/catalog/stations.json` also get a list per language (`characters.zh-HK.txt` for Noto Sans HK).
+
+## Unrelated bugs
+
+If you find a bug unrelated to the changes you’re making, mention it briefly and open a new issue to track it. Don’t stop to fix it.
