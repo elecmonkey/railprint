@@ -74,8 +74,13 @@
     gap: 6px;
   }
 
-  /* Doubled to outrank each child's own position rule. */
+  /* Doubled to outrank each child's own position rule; relative keeps
+     each child as the containing block for its own pseudo-elements. */
   .corner.corner > * {
-    position: static;
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
   }
 }

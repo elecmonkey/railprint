@@ -70,76 +70,76 @@ export function TitleCard({ heading, counts }: Props) {
   ];
 
   return (
-    <>
+    <header ref={cardRef} className={styles.card} data-covers-map>
       {maps ? (
-        <svg className={styles.filter} aria-hidden="true">
-          <defs>
-            <filter
-              id="rp-liquid-glass"
-              x="0%"
-              y="0%"
-              width="100%"
-              height="100%"
-              colorInterpolationFilters="sRGB"
-            >
-              <feImage
-                href={maps.displacementUrl}
-                x="0"
-                y="0"
-                width={maps.width}
-                height={maps.height}
-                preserveAspectRatio="none"
-                result="dispMap"
-              />
-              <feDisplacementMap
-                in="SourceGraphic"
-                in2="dispMap"
-                scale={maps.scale}
-                xChannelSelector="R"
-                yChannelSelector="G"
-                result="refracted"
-              />
-              <feColorMatrix
-                in="refracted"
-                type="saturate"
-                values="1.4"
-                result="saturated"
-              />
-              <feImage
-                href={maps.specularUrl}
-                x="0"
-                y="0"
-                width={maps.width}
-                height={maps.height}
-                preserveAspectRatio="none"
-                result="specular"
-              />
-              <feComposite in="specular" in2="saturated" operator="over" />
-            </filter>
-          </defs>
-        </svg>
+        <>
+          <svg className={styles.filter} aria-hidden="true">
+            <defs>
+              <filter
+                id="rp-liquid-glass"
+                x="0%"
+                y="0%"
+                width="100%"
+                height="100%"
+                colorInterpolationFilters="sRGB"
+              >
+                <feImage
+                  href={maps.displacementUrl}
+                  x="0"
+                  y="0"
+                  width={maps.width}
+                  height={maps.height}
+                  preserveAspectRatio="none"
+                  result="dispMap"
+                />
+                <feDisplacementMap
+                  in="SourceGraphic"
+                  in2="dispMap"
+                  scale={maps.scale}
+                  xChannelSelector="R"
+                  yChannelSelector="G"
+                  result="refracted"
+                />
+                <feColorMatrix
+                  in="refracted"
+                  type="saturate"
+                  values="1.4"
+                  result="saturated"
+                />
+                <feImage
+                  href={maps.specularUrl}
+                  x="0"
+                  y="0"
+                  width={maps.width}
+                  height={maps.height}
+                  preserveAspectRatio="none"
+                  result="specular"
+                />
+                <feComposite in="specular" in2="saturated" operator="over" />
+              </filter>
+            </defs>
+          </svg>
+          <span className={styles.refract} aria-hidden="true" />
+        </>
       ) : null}
-      <header ref={cardRef} className={styles.card} data-covers-map>
-        {maps ? <span className={styles.refract} aria-hidden="true" /> : null}
-        <Mark />
-        <div className={styles.body}>
-          <h1>
-            {heading.owner ? (
-              <>
-                <span className={styles.owner}>{heading.owner}</span>{' '}
-              </>
-            ) : null}
-            {heading.name}
-          </h1>
-          <p className={styles.figures}>
-            {figures.map(([value, unit]) => (
-              <span key={unit}>
-                <strong>{value}</strong> {unit}
-              </span>
-            ))}
-          </p>
-        </div>
-      </header>
-    </>
+      <Mark />
+      <div className={styles.body}>
+        <h1>
+          {heading.owner ? (
+            <>
+              <span className={styles.owner}>{heading.owner}</span>{' '}
+            </>
+          ) : null}
+          {heading.name}
+        </h1>
+        <p className={styles.figures}>
+          {figures.map(([value, unit]) => (
+            <span key={unit}>
+              <strong>{value}</strong> {unit}
+            </span>
+          ))}
+        </p>
+      </div>
+    </header>
   );
 }
