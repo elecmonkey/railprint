@@ -566,7 +566,7 @@
       "name": "兰渝线",
       "from": "广元",
       "to": "井口",
-      "category": "emu",
+      "category": "conventional",
       "osm": {
         "from": "node/1532826989",
         "to": "node/3500252727",
