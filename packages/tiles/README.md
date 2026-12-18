@@ -18,7 +18,7 @@ The build fetches its sources (`etopo-2022-60s`, `etopo-2022-30s`, `ne-10m-land`
 | 3     | 1′   | 7.5°      | ETOPO 60″ |
 | 4     | 30″  | 3.75°     | ETOPO 30″ |
 
-- 450×450 lossless WebP at `dist/<level>/<x>/<y>.webp`, counted from 180°W and the north pole; every level divides the globe and the ETOPO grid exactly. The tile scheme is in `packages/render/src/tiles.ts`.
+- 452×452 lossless WebP at `dist/<level>/<x>/<y>.webp` (450×450 inner cells plus a 1-texel border from neighbouring tiles for seamless WebGL filtering), counted from 180°W and the north pole; every level divides the globe and the ETOPO grid exactly. The tile scheme is in `packages/render/src/tiles.ts`.
 - Channels are data: R hillshade, G sqrt(elevation / 7000 m) on land, B land fraction (lakes are water).
 - Only tiles with land exist; open sea is drawn as one colour. Sea pixels in coastal tiles carry flat shade and no elevation.
 - `dist/edgeone.json` (copied from `edgeone.json`) sets the tiles site's headers: `Access-Control-Allow-Origin: https://rail.elecmonkey.com` everywhere, a year's immutable cache for tiles (their URLs carry the hash), `no-cache` for `tiles.json`.

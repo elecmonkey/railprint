@@ -36,6 +36,8 @@ export {
 } from './pick.ts';
 export { simplify } from './simplify.ts';
 export {
+  TILE_BORDER,
+  TILE_IMAGE_SIZE,
   TILE_LEVELS,
   TILE_SIZE,
   tileBounds,

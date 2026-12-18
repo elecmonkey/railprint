@@ -2,6 +2,9 @@ import type { Theme } from '@railprint/style';
 import { viewRadius } from './chunks.ts';
 import { createProjection, type View } from './projection.ts';
 import {
+  TILE_BORDER,
+  TILE_IMAGE_SIZE,
+  TILE_SIZE,
   tileBounds,
   tileKey,
   tileLevelFor,
@@ -112,7 +115,7 @@ void main() {
   float zr = p.z * cos(u_center.y) - p.x * sin(u_center.y);
   vec2 s = u_size * 0.5 + u_k * vec2(p.y, -zr);
   gl_Position = vec4(s.x / u_size.x * 2.0 - 1.0, 1.0 - s.y / u_size.y * 2.0, 0.0, 1.0);
-  v_uv = a_uv;
+  v_uv = (a_uv * ${TILE_SIZE}.0 + ${TILE_BORDER}.0) / ${TILE_IMAGE_SIZE}.0;
   v_facing = xr;
 }`;
 
@@ -385,12 +388,7 @@ export class TerrainRenderer {
     gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, image);
-    gl.generateMipmap(gl.TEXTURE_2D);
-    gl.texParameteri(
-      gl.TEXTURE_2D,
-      gl.TEXTURE_MIN_FILTER,
-      gl.LINEAR_MIPMAP_LINEAR,
-    );
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);

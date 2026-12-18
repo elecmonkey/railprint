@@ -6,6 +6,8 @@ import { fileURLToPath } from 'node:url';
 import { readShapefile, unzip, type Ring } from '@railprint/basemap';
 import type { DataLayout } from '@railprint/layout';
 import {
+  TILE_BORDER,
+  TILE_IMAGE_SIZE,
   TILE_LEVELS,
   TILE_SIZE,
   tileBounds,
@@ -85,9 +87,11 @@ function ringsIn(shapes: Shapes, [w, s, e, n]: number[]): Ring[] {
 }
 
 /**
- * One tile as packed RGB (see basemap's packTerrain), or undefined when it
- * holds no land. Elevation is read with a one-cell margin, where the globe
- * allows, so hillshade matches across tile edges.
+ * One tile as packed RGB (see packTerrain), or undefined when it holds no
+ * land. Both coverage and elevation include a one-texel border from
+ * neighbouring tiles so WebGL bilinear filtering is seamless across edges;
+ * elevation adds one extra cell beyond that so hillshade matches on the
+ * border itself.
  */
 async function renderTile(
   etopo: string,
@@ -98,31 +102,45 @@ async function renderTile(
   y: number,
 ): Promise<Uint8Array | undefined> {
   const [west, south, east, north] = tileBounds(level, x, y);
-  const grid: Grid = {
-    width: TILE_SIZE,
-    height: TILE_SIZE,
-    west,
-    south,
-    east,
-    north,
-  };
-  const landRings = ringsIn(land, [west, south, east, north]);
-  if (!landRings.length) return undefined;
-  const cover = rasterizeCoverage(landRings, grid);
-  const lakeRings = ringsIn(lakes, [west, south, east, north]);
-  if (lakeRings.length) {
-    const lake = rasterizeCoverage(lakeRings, grid);
-    for (let i = 0; i < cover.length; i++)
-      cover[i] = Math.max(0, cover[i]! - lake[i]!);
-  }
-  if (!cover.some((v) => v > 0)) return undefined;
-
   const cell = TILE_LEVELS[level]! / 3600;
+  const border = TILE_BORDER * cell;
+  const padded: Grid = {
+    west: Math.max(-180, west - border),
+    south: Math.max(-90, south - border),
+    east: Math.min(180, east + border),
+    north: Math.min(90, north + border),
+    width: 0,
+    height: 0,
+  };
+  padded.width = Math.round((padded.east - padded.west) / cell);
+  padded.height = Math.round((padded.north - padded.south) / cell);
+  const landRings = ringsIn(land, [
+    padded.west,
+    padded.south,
+    padded.east,
+    padded.north,
+  ]);
+  if (!landRings.length) return undefined;
+  const coverPadded = rasterizeCoverage(landRings, padded);
+  const lakeRings = ringsIn(lakes, [
+    padded.west,
+    padded.south,
+    padded.east,
+    padded.north,
+  ]);
+  if (lakeRings.length) {
+    const lake = rasterizeCoverage(lakeRings, padded);
+    for (let i = 0; i < coverPadded.length; i++)
+      coverPadded[i] = Math.max(0, coverPadded[i]! - lake[i]!);
+  }
+  if (!coverPadded.some((v) => v > 0)) return undefined;
+
+  const elevMargin = (TILE_BORDER + 1) * cell;
   const outer: Grid = {
-    west: Math.max(-180, west - cell),
-    south: Math.max(-90, south - cell),
-    east: Math.min(180, east + cell),
-    north: Math.min(90, north + cell),
+    west: Math.max(-180, west - elevMargin),
+    south: Math.max(-90, south - elevMargin),
+    east: Math.min(180, east + elevMargin),
+    north: Math.min(90, north + elevMargin),
     width: 0,
     height: 0,
   };
@@ -132,18 +150,35 @@ async function renderTile(
   const exaggeration =
     EXAGGERATION_30S * Math.sqrt(TILE_LEVELS[level]! / TILE_LEVELS.at(-1)!);
   const shadeOuter = hillshade(elevationOuter, outer, exaggeration);
+  const px0 = Math.round((west - padded.west) / cell);
+  const py0 = Math.round((padded.north - north) / cell);
   const ox = Math.round((west - outer.west) / cell);
   const oy = Math.round((outer.north - north) / cell);
-  const shade = new Float32Array(TILE_SIZE * TILE_SIZE);
-  const elevation = new Float32Array(TILE_SIZE * TILE_SIZE);
-  for (let row = 0; row < TILE_SIZE; row++)
-    for (let col = 0; col < TILE_SIZE; col++) {
-      const i = row * TILE_SIZE + col;
-      const o = (row + oy) * outer.width + col + ox;
-      const sea = cover[i] === 0;
+  const size = TILE_IMAGE_SIZE;
+  const cover = new Float32Array(size * size);
+  const shade = new Float32Array(size * size);
+  const elevation = new Float32Array(size * size);
+  for (let row = 0; row < size; row++) {
+    const pr = Math.min(
+      padded.height - 1,
+      Math.max(0, row - TILE_BORDER + py0),
+    );
+    const er = Math.min(outer.height - 1, Math.max(0, row - TILE_BORDER + oy));
+    for (let col = 0; col < size; col++) {
+      const pc = Math.min(
+        padded.width - 1,
+        Math.max(0, col - TILE_BORDER + px0),
+      );
+      const ec = Math.min(outer.width - 1, Math.max(0, col - TILE_BORDER + ox));
+      const i = row * size + col;
+      const c = coverPadded[pr * padded.width + pc]!;
+      const o = er * outer.width + ec;
+      const sea = c === 0;
+      cover[i] = c;
       shade[i] = sea ? FLAT_SHADE : shadeOuter[o]!;
       elevation[i] = sea ? 0 : elevationOuter[o]!;
     }
+  }
   return packTerrain(shade, elevation, cover);
 }
 
@@ -192,6 +227,7 @@ export async function buildTiles(
   const index: TileIndex = {
     hash: '',
     tileSize: TILE_SIZE,
+    tileBorder: TILE_BORDER,
     levels: TILE_LEVELS.map((cellArcsec, level) => ({
       cellArcsec,
       tiles: levels.includes(level)
@@ -222,7 +258,11 @@ export async function buildTiles(
         const job = (async () => {
           // Lossless: the channels are data, not colours.
           const webp = await sharp(Buffer.from(rgb), {
-            raw: { width: TILE_SIZE, height: TILE_SIZE, channels: 3 },
+            raw: {
+              width: TILE_IMAGE_SIZE,
+              height: TILE_IMAGE_SIZE,
+              channels: 3,
+            },
           })
             .webp({ lossless: true, effort: 6 })
             .toBuffer();
@@ -241,7 +281,7 @@ export async function buildTiles(
   }
   // The hash covers the pixels, not the encoded files, so builds on other
   // machines that compute the same terrain agree on it.
-  const all = createHash('sha256').update(`${TILE_SIZE}\n`);
+  const all = createHash('sha256').update(`${TILE_SIZE}+${TILE_BORDER}\n`);
   for (const key of Object.keys(hashes).sort())
     all.update(`${key} ${hashes[key]}\n`);
   index.hash = all.digest('hex');

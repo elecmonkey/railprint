@@ -5,8 +5,14 @@
  * tiles it has; a missing tile is open sea.
  */
 
-/** Pixels on each side of a tile. */
+/** Inner pixels on each side of a tile, covering its geographic span. */
 export const TILE_SIZE = 450;
+
+/** Extra texels on each side of a tile, taken from its neighbours for filtering. */
+export const TILE_BORDER = 1;
+
+/** Stored pixels on each side of a tile image (`TILE_SIZE + 2 * TILE_BORDER`). */
+export const TILE_IMAGE_SIZE = TILE_SIZE + TILE_BORDER * 2;
 
 /** Cell size of each level in arc seconds, coarsest first. */
 export const TILE_LEVELS = [480, 240, 120, 60, 30] as const;
@@ -16,6 +22,7 @@ export interface TileIndex {
   /** sha256 over every tile's pixels; the web app checks it. */
   hash: string;
   tileSize: number;
+  tileBorder: number;
   /** Per level, `x,y` of every tile that exists. */
   levels: { cellArcsec: number; tiles: string[] }[];
 }

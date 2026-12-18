@@ -2,6 +2,8 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { GeoProjection } from 'd3-geo';
 import {
+  TILE_BORDER,
+  TILE_IMAGE_SIZE,
   TILE_LEVELS,
   TILE_SIZE,
   tileKey,
@@ -57,16 +59,13 @@ export class TileSampler {
   }
 
   private texel(ix: number, iy: number, ch: number): number {
-    const tile = this.tiles.get(
-      tileKey(
-        this.level,
-        Math.floor(ix / TILE_SIZE),
-        Math.floor(iy / TILE_SIZE),
-      ),
-    );
+    const tx = Math.floor(ix / TILE_SIZE);
+    const ty = Math.floor(iy / TILE_SIZE);
+    const tile = this.tiles.get(tileKey(this.level, tx, ty));
     if (!tile) return SEA[ch]!;
-    const px =
-      ((iy % TILE_SIZE) * TILE_SIZE + (ix % TILE_SIZE)) * tile.channels;
+    const lx = ix - tx * TILE_SIZE + TILE_BORDER;
+    const ly = iy - ty * TILE_SIZE + TILE_BORDER;
+    const px = (ly * TILE_IMAGE_SIZE + lx) * tile.channels;
     return tile.data[px + ch]!;
   }
 
