@@ -24,11 +24,7 @@
 }
 
 .toolbar button:hover {
-  background: rgba(35, 48, 58, 0.08);
-}
-
-:global([data-theme='dark']) .toolbar button:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--rp-glass-hover);
 }
 
 .toolbar button:focus-visible {

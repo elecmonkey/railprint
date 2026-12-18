@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import {
   lineStops,
   type RenderData,
@@ -7,6 +8,7 @@ import {
 import type { Selection } from '../map/selection';
 import { LineIcon, StationIcon } from './Icons';
 import { formatKm, fullName } from './labels';
+import { glassStyles, LiquidGlassLayer } from './LiquidGlassLayer';
 import { Route } from './Route';
 import styles from './Details.module.css';
 
@@ -25,6 +27,7 @@ const OSM = 'https://www.openstreetmap.org';
 
 /** Side panel for the selected line or station. */
 export function Details(props: Props) {
+  const panelRef = useRef<HTMLElement>(null);
   const { selection, lines, stations, onClose } = props;
   const station = selection.station
     ? stations.get(selection.station)
@@ -32,7 +35,13 @@ export function Details(props: Props) {
   const line = selection.line ? lines.get(selection.line) : undefined;
   if (!station && !line) return null;
   return (
-    <aside className={styles.panel} aria-label="详情" data-covers-map>
+    <aside
+      ref={panelRef}
+      className={`${styles.panel} ${glassStyles.glass} ${glassStyles.panel}`}
+      aria-label="详情"
+      data-covers-map
+    >
+      <LiquidGlassLayer targetRef={panelRef} radius={20} />
       <button
         type="button"
         className={styles.close}
@@ -41,11 +50,13 @@ export function Details(props: Props) {
       >
         ×
       </button>
-      {station ? (
-        <StationDetails {...props} station={station} from={line} />
-      ) : (
-        <LineDetails {...props} line={line!} />
-      )}
+      <div className={styles.scroll}>
+        {station ? (
+          <StationDetails {...props} station={station} from={line} />
+        ) : (
+          <LineDetails {...props} line={line!} />
+        )}
+      </div>
     </aside>
   );
 }

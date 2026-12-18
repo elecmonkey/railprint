@@ -6,13 +6,17 @@ export { styles as glassStyles };
 
 /**
  * Physical Liquid Glass optical layer (rounded-rectangle SDF + Snell's law
- * displacement + specular rim highlight) for any capsule-shaped container.
- * Render as the first child of an element carrying `glassStyles.glass`.
+ * displacement + specular rim highlight) for any capsule or rounded-rect
+ * container. Render as the first child of an element carrying
+ * `glassStyles.glass`.
  */
 export function LiquidGlassLayer({
   targetRef,
+  radius,
 }: {
   targetRef: RefObject<HTMLElement | null>;
+  /** Corner radius in CSS pixels; defaults to a capsule (`height / 2`). */
+  radius?: number;
 }) {
   const filterId = `rp-lg-${useId().replaceAll(':', '')}`;
   const [maps, setMaps] = useState<LiquidGlassMaps>();
@@ -25,7 +29,12 @@ export function LiquidGlassLayer({
       if (rect.width < 1 || rect.height < 1) return;
       const dark = document.documentElement.dataset.theme === 'dark';
       setMaps(
-        buildLiquidGlassMaps(rect.width, rect.height, rect.height / 2, dark),
+        buildLiquidGlassMaps(
+          rect.width,
+          rect.height,
+          radius ?? rect.height / 2,
+          dark,
+        ),
       );
     };
     update();
@@ -40,7 +49,7 @@ export function LiquidGlassLayer({
       resize.disconnect();
       theme.disconnect();
     };
-  }, [targetRef]);
+  }, [targetRef, radius]);
 
   if (!maps) return null;
 

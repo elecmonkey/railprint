@@ -1,6 +1,7 @@
 import type { Hit, RenderLine, RenderStation } from '@railprint/render';
 import { LineIcon, StationIcon } from './Icons';
 import { fullName } from './labels';
+import { glassStyles } from './LiquidGlassLayer';
 import { Route } from './Route';
 import styles from './Tooltip.module.css';
 
@@ -25,7 +26,11 @@ export function Tooltip({ hit, x, y, width, height }: Props) {
     bottom: y < height - 100 ? undefined : height - y + OFFSET,
   };
   return (
-    <div className={styles.tooltip} style={style} role="tooltip">
+    <div
+      className={`${styles.tooltip} ${glassStyles.glass} ${glassStyles.tooltip}`}
+      style={style}
+      role="tooltip"
+    >
       {hit.station ? (
         <StationSummary station={hit.station} />
       ) : (
