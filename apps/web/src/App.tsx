@@ -5,7 +5,6 @@ import {
   useMemo,
   useRef,
   useState,
-  useSyncExternalStore,
 } from 'react';
 import {
   dataPoints,
@@ -42,18 +41,6 @@ import { TitleCard } from './ui/TitleCard';
 import { Toolbar } from './ui/Toolbar';
 import { Tooltip } from './ui/Tooltip';
 import styles from './App.module.css';
-
-const DARK_SCHEME = '(prefers-color-scheme: dark)';
-
-function preferredTheme(): 'light' | 'dark' {
-  return window.matchMedia?.(DARK_SCHEME).matches ? 'dark' : 'light';
-}
-
-function subscribeToPreferredTheme(onChange: () => void) {
-  const preference = window.matchMedia?.(DARK_SCHEME);
-  preference?.addEventListener('change', onChange);
-  return () => preference?.removeEventListener('change', onChange);
-}
 
 /** Closest zoom when focusing a line or station, in pixels per degree. */
 const FOCUS_ZOOM = { line: 1200, station: 400 } as const;
@@ -117,12 +104,7 @@ export function App() {
   // The basemap waits for the railway, which matters more.
   const basemap = useBasemap(release.status === 'ready');
   const [terrain, setTerrain] = useState<TerrainStatus>();
-  const systemTheme = useSyncExternalStore(
-    subscribeToPreferredTheme,
-    preferredTheme,
-  );
-  const [themeOverride, setThemeOverride] = useState<'light' | 'dark'>();
-  const themeName = themeOverride ?? systemTheme;
+  const [themeName, setThemeName] = useState<'light' | 'dark'>('dark');
   const [view, setView] = useState<View>();
   // The OSM credit fades once the reader first moves the map.
   const [moved, setMoved] = useState(false);
@@ -409,7 +391,7 @@ export function App() {
           {view && (
             <Toolbar
               theme={themeName}
-              onTheme={setThemeOverride}
+              onTheme={setThemeName}
               onZoom={(factor) => {
                 const s = size.current;
                 land();

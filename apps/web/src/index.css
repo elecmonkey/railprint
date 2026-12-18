@@ -6,17 +6,11 @@ body,
 }
 
 html {
-  color-scheme: light dark;
+  color-scheme: dark;
 }
 
 body {
-  background: var(--rp-background, #e9eef0);
-}
-
-@media (prefers-color-scheme: dark) {
-  body {
-    background: var(--rp-background, #0f1519);
-  }
+  background: var(--rp-background, #0f1519);
 }
 
 /* Local names in regional glyph forms; each site loads its own @font-face
