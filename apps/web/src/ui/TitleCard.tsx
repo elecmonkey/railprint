@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { buildLiquidGlassMaps, type LiquidGlassMaps } from './liquidGlass';
+import { useRef } from 'react';
+import { glassStyles, LiquidGlassLayer } from './LiquidGlassLayer';
 import styles from './TitleCard.module.css';
 
 interface Props {
@@ -37,91 +37,18 @@ function Mark() {
 
 export function TitleCard({ heading, counts }: Props) {
   const cardRef = useRef<HTMLElement>(null);
-  const [maps, setMaps] = useState<LiquidGlassMaps>();
-
-  useEffect(() => {
-    const el = cardRef.current;
-    if (!el || typeof ResizeObserver === 'undefined') return;
-    const update = () => {
-      const rect = el.getBoundingClientRect();
-      if (rect.width < 1 || rect.height < 1) return;
-      const dark = document.documentElement.dataset.theme === 'dark';
-      setMaps(
-        buildLiquidGlassMaps(rect.width, rect.height, rect.height / 2, dark),
-      );
-    };
-    update();
-    const resize = new ResizeObserver(update);
-    resize.observe(el);
-    const theme = new MutationObserver(update);
-    theme.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['data-theme'],
-    });
-    return () => {
-      resize.disconnect();
-      theme.disconnect();
-    };
-  }, []);
-
   const figures: [string, string][] = [
     [counts.lines.toLocaleString(), '个路段'],
     [counts.lengthKm.toLocaleString(), 'km'],
   ];
 
   return (
-    <header ref={cardRef} className={styles.card} data-covers-map>
-      {maps ? (
-        <>
-          <svg className={styles.filter} aria-hidden="true">
-            <defs>
-              <filter
-                id="rp-liquid-glass"
-                x="0%"
-                y="0%"
-                width="100%"
-                height="100%"
-                colorInterpolationFilters="sRGB"
-              >
-                <feImage
-                  href={maps.displacementUrl}
-                  x="0"
-                  y="0"
-                  width={maps.width}
-                  height={maps.height}
-                  preserveAspectRatio="none"
-                  result="dispMap"
-                />
-                <feDisplacementMap
-                  in="SourceGraphic"
-                  in2="dispMap"
-                  scale={maps.scale}
-                  xChannelSelector="R"
-                  yChannelSelector="G"
-                  result="refracted"
-                />
-                <feColorMatrix
-                  in="refracted"
-                  type="saturate"
-                  values="1.4"
-                  result="saturated"
-                />
-                <feImage
-                  href={maps.specularUrl}
-                  x="0"
-                  y="0"
-                  width={maps.width}
-                  height={maps.height}
-                  preserveAspectRatio="none"
-                  result="specular"
-                />
-                <feComposite in="specular" in2="saturated" operator="over" />
-              </filter>
-            </defs>
-          </svg>
-          <span className={styles.refract} aria-hidden="true" />
-        </>
-      ) : null}
+    <header
+      ref={cardRef}
+      className={`${styles.card} ${glassStyles.glass}`}
+      data-covers-map
+    >
+      <LiquidGlassLayer targetRef={cardRef} />
       <Mark />
       <div className={styles.body}>
         <h1>

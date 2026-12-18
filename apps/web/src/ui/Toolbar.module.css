@@ -5,28 +5,30 @@
   display: flex;
   align-items: center;
   gap: 2px;
-  padding: 4px;
-  border: 1px solid var(--rp-border);
-  border-radius: 12px;
-  background: var(--rp-surface);
-  backdrop-filter: blur(8px);
+  padding: 5px 6px;
 }
 
 .toolbar button {
+  position: relative;
   display: grid;
   place-items: center;
   width: 32px;
   height: 32px;
   padding: 0;
   border: 0;
-  border-radius: 8px;
+  border-radius: 999px;
   color: var(--rp-text);
   background: transparent;
   cursor: pointer;
+  transition: background-color 0.15s ease;
 }
 
 .toolbar button:hover {
-  background: var(--rp-border);
+  background: rgba(35, 48, 58, 0.08);
+}
+
+:global([data-theme='dark']) .toolbar button:hover {
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .toolbar button:focus-visible {
@@ -45,6 +47,7 @@
 }
 
 .divider {
+  position: relative;
   width: 1px;
   height: 18px;
   margin: 0 4px;

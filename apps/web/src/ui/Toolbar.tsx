@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
+import { glassStyles, LiquidGlassLayer } from './LiquidGlassLayer';
 import styles from './Toolbar.module.css';
 
 interface Props {
@@ -28,16 +29,19 @@ function Button({
   );
 }
 
-/** Map controls and the theme switch in one bar. */
+/** Map controls and the theme switch in one Liquid Glass capsule. */
 export function Toolbar({ theme, onTheme, onZoom, onReset }: Props) {
+  const barRef = useRef<HTMLDivElement>(null);
   const dark = theme === 'dark';
   return (
     <div
-      className={styles.toolbar}
+      ref={barRef}
+      className={`${styles.toolbar} ${glassStyles.glass}`}
       role="toolbar"
       aria-label="地图"
       data-covers-map
     >
+      <LiquidGlassLayer targetRef={barRef} />
       <Button label="放大" onClick={() => onZoom(ZOOM)}>
         <path d="M8 3.5v9M3.5 8h9" />
       </Button>
