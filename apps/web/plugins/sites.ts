@@ -109,7 +109,7 @@ export function pluginSites(layout: DataLayout): RsbuildPlugin {
           .map(
             ({ site }) =>
               `    case ${JSON.stringify(site.id)}:\n` +
-              `      return import(/* webpackChunkName: "site-${site.id}" */ './sites/${site.id}.ts').then((m) => m.default);`,
+              `      return import(/* rspackChunkName: "site-${site.id}" */ './sites/${site.id}.ts').then((m) => m.default);`,
           )
           .join('\n');
         const registryCode = [
@@ -120,7 +120,7 @@ export function pluginSites(layout: DataLayout): RsbuildPlugin {
           cases,
           `    case ${JSON.stringify(DEFAULT_SITE)}:`,
           `    default:`,
-          `      return import(/* webpackChunkName: "site-${DEFAULT_SITE}" */ './sites/${DEFAULT_SITE}.ts').then((m) => m.default);`,
+          `      return import(/* rspackChunkName: "site-${DEFAULT_SITE}" */ './sites/${DEFAULT_SITE}.ts').then((m) => m.default);`,
           `  }`,
           `}`,
           '',
