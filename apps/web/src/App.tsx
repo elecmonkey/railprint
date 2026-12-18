@@ -304,6 +304,7 @@ export function App() {
     for (const [name, value] of Object.entries(cssVariables(theme)))
       root.style.setProperty(name, value);
     root.style.colorScheme = theme.name;
+    root.dataset.theme = theme.name;
   }, [theme]);
 
   const onSize = useCallback(
