@@ -42,6 +42,18 @@ import { Toolbar } from './ui/Toolbar';
 import { Tooltip } from './ui/Tooltip';
 import styles from './App.module.css';
 
+const THEME_KEY = 'railprint-theme';
+
+function initialTheme(): 'light' | 'dark' {
+  try {
+    const saved = window.localStorage.getItem(THEME_KEY);
+    if (saved === 'light' || saved === 'dark') return saved;
+  } catch {
+    // Storage unavailable (e.g. private browsing).
+  }
+  return 'dark';
+}
+
 /** Closest zoom when focusing a line or station, in pixels per degree. */
 const FOCUS_ZOOM = { line: 1200, station: 400 } as const;
 
@@ -104,7 +116,15 @@ export function App() {
   // The basemap waits for the railway, which matters more.
   const basemap = useBasemap(release.status === 'ready');
   const [terrain, setTerrain] = useState<TerrainStatus>();
-  const [themeName, setThemeName] = useState<'light' | 'dark'>('dark');
+  const [themeName, setThemeName] = useState<'light' | 'dark'>(initialTheme);
+  const selectTheme = useCallback((next: 'light' | 'dark') => {
+    setThemeName(next);
+    try {
+      window.localStorage.setItem(THEME_KEY, next);
+    } catch {
+      // Storage unavailable.
+    }
+  }, []);
   const [view, setView] = useState<View>();
   // The OSM credit fades once the reader first moves the map.
   const [moved, setMoved] = useState(false);
@@ -391,7 +411,7 @@ export function App() {
           {view && (
             <Toolbar
               theme={themeName}
-              onTheme={setThemeName}
+              onTheme={selectTheme}
               onZoom={(factor) => {
                 const s = size.current;
                 land();
