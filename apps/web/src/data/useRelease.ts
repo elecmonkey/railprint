@@ -1,16 +1,12 @@
 import { useEffect, useState } from 'react';
+import type { SiteConfig } from '@railprint/layout';
 import {
   prepareData,
   type LinesCollection,
   type RenderData,
   type StationsCollection,
 } from '@railprint/render';
-
-// Imported rather than served as they are, so each file gets a name with a
-// content hash and can be cached for good. The small meta file is bundled.
-import linesUrl from '../../../../data/release/lines.geojson?url';
-import releaseMeta from '../../../../data/release/meta.json';
-import stationsUrl from '../../../../data/release/stations.geojson?url';
+import { loadSite, SITES } from '@railprint/sites';
 
 export interface ReleaseMeta {
   osm: { timestamp?: string };
@@ -24,7 +20,27 @@ export type ReleaseState =
   /** `progress` is 0–1, or undefined while the total is unknown. */
   | { status: 'loading'; progress?: number }
   | { status: 'error'; message: string }
-  | { status: 'ready'; data: RenderData; meta: ReleaseMeta };
+  | {
+      status: 'ready';
+      data: RenderData;
+      meta: ReleaseMeta;
+      site: SiteConfig;
+    };
+
+/** Match `pathname` against registered site paths (longest prefix wins). */
+export function resolveSiteId(pathname: string): string {
+  const normalized = pathname.endsWith('/') ? pathname : `${pathname}/`;
+  let best: { id: string; path: string } | undefined;
+  for (const site of SITES) {
+    if (
+      normalized.startsWith(site.path) &&
+      (!best || site.path.length > best.path.length)
+    ) {
+      best = site;
+    }
+  }
+  return best?.id ?? SITES[0]!.id;
+}
 
 /**
  * Fetch JSON, calling `onBytes` with each chunk's size as it arrives. The
@@ -56,35 +72,45 @@ async function streamJson<T>(
   return JSON.parse(text) as T;
 }
 
-/** Load data/release/ and prepare it for drawing. */
+/** Load the current site's release data and prepare it for drawing. */
 export function useRelease(): ReleaseState {
   const [state, setState] = useState<ReleaseState>({ status: 'loading' });
   useEffect(() => {
     const controller = new AbortController();
     const { signal } = controller;
     (async () => {
-      const meta = releaseMeta as ReleaseMeta;
+      const siteId = resolveSiteId(window.location.pathname);
+      const loaded = await loadSite(siteId);
+      if (signal.aborted) return;
+      document.title = loaded.config.title;
+      document.documentElement.lang = loaded.config.lang;
+      const meta = loaded.meta;
       const total = meta.bytes
         ? meta.bytes.lines + meta.bytes.stations
         : undefined;
-      let loaded = 0;
+      let loadedBytes = 0;
       let shown = -1;
       const onBytes = (bytes: number) => {
         if (!total) return;
-        loaded += bytes;
+        loadedBytes += bytes;
         // Whole percents are enough; skip renders in between.
-        const percent = Math.min(100, Math.floor((loaded / total) * 100));
+        const percent = Math.min(100, Math.floor((loadedBytes / total) * 100));
         if (percent === shown || signal.aborted) return;
         shown = percent;
         setState({ status: 'loading', progress: percent / 100 });
       };
       if (total) setState({ status: 'loading', progress: 0 });
       const [lines, stations] = await Promise.all([
-        streamJson<LinesCollection>(linesUrl, signal, onBytes),
-        streamJson<StationsCollection>(stationsUrl, signal, onBytes),
+        streamJson<LinesCollection>(loaded.linesUrl, signal, onBytes),
+        streamJson<StationsCollection>(loaded.stationsUrl, signal, onBytes),
       ]);
       if (!signal.aborted)
-        setState({ status: 'ready', data: prepareData(lines, stations), meta });
+        setState({
+          status: 'ready',
+          data: prepareData(lines, stations),
+          meta,
+          site: loaded.config,
+        });
     })().catch((error: unknown) => {
       if (!signal.aborted)
         setState({ status: 'error', message: String(error) });

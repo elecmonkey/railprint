@@ -1,6 +1,7 @@
 import styles from './TitleCard.module.css';
 
 interface Props {
+  heading: { owner?: string; name: string };
   counts: { lines: number; lengthKm: number };
 }
 
@@ -32,7 +33,7 @@ function Mark() {
   );
 }
 
-export function TitleCard({ counts }: Props) {
+export function TitleCard({ heading, counts }: Props) {
   const figures: [string, string][] = [
     [counts.lines.toLocaleString(), '个路段'],
     [counts.lengthKm.toLocaleString(), 'km'],
@@ -42,7 +43,12 @@ export function TitleCard({ counts }: Props) {
       <Mark />
       <div className={styles.body}>
         <h1>
-          <span className={styles.owner}>{"Elecmonkey's"}</span> Railprint
+          {heading.owner ? (
+            <>
+              <span className={styles.owner}>{heading.owner}</span>{' '}
+            </>
+          ) : null}
+          {heading.name}
         </h1>
         <p className={styles.figures}>
           {figures.map(([value, unit]) => (

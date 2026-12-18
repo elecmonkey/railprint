@@ -141,7 +141,7 @@ test('hides stations on the far side of the globe', () => {
 
 test('prepares the real release without errors', () => {
   const root = fileURLToPath(
-    new URL('../../../data/release/', import.meta.url),
+    new URL('../../../data/sites/main/release/', import.meta.url),
   );
   const data = prepareData(
     JSON.parse(readFileSync(`${root}lines.geojson`, 'utf8')) as LinesCollection,

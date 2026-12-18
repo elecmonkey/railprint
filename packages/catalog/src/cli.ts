@@ -1,33 +1,36 @@
 #!/usr/bin/env node
 import { parseArgs } from 'node:util';
-import { dataLayout } from '@railprint/layout';
+import { dataLayout, DEFAULT_SITE, siteLayout } from '@railprint/layout';
 import { loadCatalog } from './io.ts';
 import { checkEndpointNames, loadStations } from './stations.ts';
 import { summarizeCatalog } from './summary.ts';
 import { CatalogError } from './validate.ts';
 
-const USAGE = `Usage: railprint-catalog <command>
+const USAGE = `Usage: railprint-catalog <command> [--site <id>]
 
 Commands:
-  check     Validate data/catalog/lines.json and stations.json, and print a summary
+  check     Validate data/sites/<site>/catalog/lines.json and stations.json
   notes     List every line that carries notes (open questions)
 `;
 
 async function main(): Promise<number> {
   const { positionals, values } = parseArgs({
     allowPositionals: true,
-    options: { help: { type: 'boolean', short: 'h', default: false } },
+    options: {
+      site: { type: 'string', default: DEFAULT_SITE },
+      help: { type: 'boolean', short: 'h', default: false },
+    },
   });
   const [command] = positionals;
   if (values.help || !command) {
     console.log(USAGE);
     return command || values.help ? 0 : 1;
   }
-  const layout = dataLayout();
+  const site = siteLayout(dataLayout(), values.site);
   try {
-    const catalog = await loadCatalog(layout.catalog);
+    const catalog = await loadCatalog(site.catalog);
     if (command === 'check') {
-      const stations = await loadStations(layout.catalog);
+      const stations = await loadStations(site.catalog);
       checkEndpointNames(catalog, stations);
       const summary = summarizeCatalog(catalog);
       console.log(

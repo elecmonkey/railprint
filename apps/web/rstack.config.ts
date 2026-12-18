@@ -2,6 +2,7 @@
 import { dataLayout } from '@railprint/layout';
 import { define } from 'rstack';
 import { pluginFont } from './plugins/font.ts';
+import { pluginSites } from './plugins/sites.ts';
 import { pluginTiles } from './plugins/tiles.ts';
 
 /** Where the terrain tiles live once deployed (packages/tiles). */
@@ -14,6 +15,7 @@ define.app(async () => {
     plugins: [
       pluginReact({ reactCompiler: true }),
       pluginFont(layout),
+      pluginSites(layout),
       pluginTiles(layout, TILES_URL),
     ],
     html: { title: "Elecmonkey's Railprint", favicon: './src/favicon.svg' },

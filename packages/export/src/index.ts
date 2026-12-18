@@ -4,7 +4,11 @@ import { join } from 'node:path';
 import { createCanvas, GlobalFonts } from '@napi-rs/canvas';
 import { geoConicConformal, geoPath, type GeoProjection } from 'd3-geo';
 import { buildFonts, WEIGHTS } from '@railprint/font';
-import type { DataLayout } from '@railprint/layout';
+import {
+  siteLayout,
+  type DataLayout,
+  type SiteLayout,
+} from '@railprint/layout';
 import {
   dataPoints,
   draw,
@@ -94,6 +98,7 @@ export function growFrame(
 
 export interface ExportOptions {
   layout: DataLayout;
+  site?: SiteLayout;
   theme: Theme;
   /**
    * Image width in CSS pixels; styles are sized as on screen at this width.
@@ -136,9 +141,12 @@ export interface ExportResult {
  * font lists use: Geist for Latin, and Noto Sans SC and HK cut down to the
  * characters of the release (packages/font), built afresh.
  */
-async function registerFonts(layout: DataLayout): Promise<void> {
+async function registerFonts(
+  layout: DataLayout,
+  site: SiteLayout,
+): Promise<void> {
   const weight = `${WEIGHTS.min} ${WEIGHTS.max}`;
-  for (const { family, font } of await buildFonts(layout))
+  for (const { family, font } of await buildFonts(layout, site))
     if (!GlobalFonts.registerFromPath(font, family, { weight }))
       throw new Error(`Could not load ${font}`);
   // The Latin subset the web app loads first; station names use no other.
@@ -161,13 +169,12 @@ export async function renderExport(
   options: ExportOptions,
 ): Promise<ExportResult> {
   const { layout, theme, scale, labels = false } = options;
-  if (labels) await registerFonts(layout);
+  const site = options.site ?? siteLayout(layout);
+  if (labels) await registerFonts(layout, site);
   const assets = join(layout.root, 'packages', 'basemap', 'assets');
   const data = prepareData(
-    await readJson<LinesCollection>(join(layout.release, 'lines.geojson')),
-    await readJson<StationsCollection>(
-      join(layout.release, 'stations.geojson'),
-    ),
+    await readJson<LinesCollection>(join(site.release, 'lines.geojson')),
+    await readJson<StationsCollection>(join(site.release, 'stations.geojson')),
   );
   const basemap = prepareBasemap(
     await readJson<BasemapCollection>(join(assets, 'rivers.geojson')),

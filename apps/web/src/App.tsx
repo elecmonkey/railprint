@@ -175,6 +175,8 @@ export function App() {
     () => (release.status === 'ready' ? dataPoints(release.data) : []),
     [release],
   );
+  const fallbackBounds =
+    release.status === 'ready' ? release.site.bounds : undefined;
 
   const index = useMemo(() => {
     const lines = new Map<string, RenderLine>();
@@ -309,16 +311,31 @@ export function App() {
       size.current = { width, height };
       setView(
         (current) =>
-          current ?? fitPoints(width, height, extent, overviewPadding(width)),
+          current ??
+          fitPoints(
+            width,
+            height,
+            extent,
+            overviewPadding(width),
+            fallbackBounds,
+          ),
       );
     },
-    [extent],
+    [extent, fallbackBounds],
   );
 
   const reset = () => {
     if (size.current) {
       const { width, height } = size.current;
-      flyTo(fitPoints(width, height, extent, overviewPadding(width)));
+      flyTo(
+        fitPoints(
+          width,
+          height,
+          extent,
+          overviewPadding(width),
+          fallbackBounds,
+        ),
+      );
     }
   };
 
@@ -383,7 +400,10 @@ export function App() {
                 {release.meta.attribution}
               </a>
             </p>
-            <TitleCard counts={release.meta.counts} />
+            <TitleCard
+              heading={release.site.heading}
+              counts={release.meta.counts}
+            />
           </div>
           {view && (
             <Toolbar

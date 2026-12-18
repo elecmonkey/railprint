@@ -64,10 +64,11 @@ export interface TerrainStyle {
 const FONT =
   '"Geist Variable", "Railprint SC", Arial, Helvetica, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif';
 
-// Railprint HK is Noto Sans HK cut down to the Hong Kong station names.
+// Local-name fonts by BCP-47 language tag.
 const LOCAL_FONTS = {
   'zh-HK':
     '"Geist Variable", "Railprint HK", Arial, Helvetica, "PingFang HK", "Noto Sans CJK HK", "Microsoft JhengHei", "Railprint SC", system-ui, sans-serif',
+  ja: '"Geist Variable", "Railprint JP", Arial, Helvetica, "Hiragino Sans", "Noto Sans CJK JP", "Yu Gothic", "Railprint SC", system-ui, sans-serif',
 };
 
 export const light: Theme = {

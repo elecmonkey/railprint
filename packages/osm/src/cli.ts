@@ -19,7 +19,7 @@ const USAGE = `Usage: railprint-osm <command>
 
 Commands:
   update [id]   Apply replication changes to an OSM source (default osm-china)
-  extract       Build data/cache/osm/china-rail.osm.pbf from the China extract
+  extract [id]  Build data/cache/osm/<region>-rail.osm.pbf (default osm-china)
   info <file>   Print the header and element counts of a PBF file
 `;
 
@@ -36,8 +36,9 @@ async function main(): Promise<number> {
   const layout = dataLayout();
 
   if (command === 'extract') {
+    const id = args[0] ?? RAIL_EXTRACT.sourceId;
     const manifest = await loadManifest(layout.sourcesManifest);
-    const [source] = selectSources(manifest, [RAIL_EXTRACT.sourceId]);
+    const [source] = selectSources(manifest, [id]);
     const lock = await readLock(layout.sourcesLock);
     const status = await sourceStatus(source!, layout.sources, lock);
     if (status.state !== 'ok') {
@@ -47,7 +48,7 @@ async function main(): Promise<number> {
       return 1;
     }
     const started = Date.now();
-    const output = railExtractPath(layout);
+    const output = railExtractPath(layout, source!.id);
     const meta = await extractRail(join(layout.sources, source!.path), output, {
       id: source!.id,
       sha256: status.entry.sha256,

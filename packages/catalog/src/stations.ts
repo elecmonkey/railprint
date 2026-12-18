@@ -12,7 +12,7 @@ import { CatalogError } from './validate.ts';
 export const STATIONS_FILE = 'stations.json';
 
 /** Languages a local name may be written in; each has its own font. */
-export const STATION_LANGS = ['zh-HK'] as const;
+export const STATION_LANGS = ['zh-HK', 'ja'] as const;
 export type StationLang = (typeof STATION_LANGS)[number];
 
 export interface CatalogStation {

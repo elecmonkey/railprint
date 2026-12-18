@@ -10,9 +10,10 @@ export const CHARACTERS_FILE = 'characters.txt';
 /** The characters of local names in `lang`, for that language's font. */
 export const localCharactersFile = (lang: string) => `characters.${lang}.txt`;
 
-/** CJK characters and punctuation; everything else is drawn in Geist. */
+/** CJK characters, kana and punctuation; everything else is drawn in Geist. */
 const CJK_RANGES: [number, number][] = [
-  [0x3000, 0x303f], // punctuation
+  [0x3000, 0x30ff], // punctuation, Hiragana, Katakana
+  [0x31f0, 0x31ff], // Katakana Phonetic Extensions
   [0x3400, 0x9fff], // ideographs
   [0xff00, 0xffef], // full-width forms
 ];

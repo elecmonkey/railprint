@@ -1,0 +1,26 @@
+{
+  "path": "/",
+  "title": "Elecmonkey's Railprint",
+  "heading": {
+    "owner": "Elecmonkey's",
+    "name": "Railprint"
+  },
+  "lang": "zh-Hans",
+  "osmSource": "osm-china",
+  "bounds": [87, 18, 123, 46],
+  "fonts": [
+    {
+      "source": "noto-sans-sc",
+      "family": "Railprint SC",
+      "characters": "characters.txt",
+      "file": "railprint-sc.woff2"
+    },
+    {
+      "source": "noto-sans-hk",
+      "family": "Railprint HK",
+      "characters": "characters.zh-HK.txt",
+      "file": "railprint-hk.woff2",
+      "lang": "zh-HK"
+    }
+  ]
+}

@@ -3,5 +3,5 @@
   "compilerOptions": {
     "types": ["rstack/types", "node", "@testing-library/jest-dom"]
   },
-  "include": ["./"]
+  "include": ["./", "../src/env.d.ts"]
 }

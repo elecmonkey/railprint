@@ -1,0 +1,17 @@
+{
+  "osm": {
+    "source": "osm-japan",
+    "sha256": ""
+  },
+  "attribution": "© OpenStreetMap contributors",
+  "counts": {
+    "lines": 0,
+    "stations": 0,
+    "endpoints": 0,
+    "lengthKm": 0
+  },
+  "bytes": {
+    "lines": 43,
+    "stations": 43
+  }
+}

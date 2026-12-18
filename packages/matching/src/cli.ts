@@ -10,7 +10,12 @@ import {
   type Catalog,
   type CatalogLine,
 } from '@railprint/catalog';
-import { dataLayout } from '@railprint/layout';
+import {
+  dataLayout,
+  DEFAULT_SITE,
+  readSiteConfig,
+  siteLayout,
+} from '@railprint/layout';
 import { readExtractMeta, requireFreshRailExtract } from '@railprint/osm';
 import { loadRailNetwork } from '@railprint/railnet';
 import { readFile } from 'node:fs/promises';
@@ -28,10 +33,11 @@ const USAGE = `Usage:
   railprint-match overlaps [line-id...]  List track these lines (all by default)
                                         share with other lines, so it counts twice
 
-The report goes to data/cache/matching/report.{json,md}. Confirming writes each
-line's OSM endpoints and relations into data/catalog/lines.json and the exact
-track path into data/catalog/paths.json; confirmed lines keep that path while
-it stays intact.
+The report goes to data/cache/matching/<site>/report.{json,md}. Confirming
+writes each line's OSM endpoints and relations into
+data/sites/<site>/catalog/lines.json and the exact track path into
+paths.json; confirmed lines keep that path while it stays intact.
+Use --site <id> to target a site other than "${DEFAULT_SITE}".
 `;
 
 function select(catalog: Catalog, ids: string[]): CatalogLine[] {
@@ -48,6 +54,7 @@ async function main(): Promise<number> {
     allowPositionals: true,
     options: {
       all: { type: 'boolean', default: false },
+      site: { type: 'string', default: DEFAULT_SITE },
       help: { type: 'boolean', short: 'h', default: false },
     },
   });
@@ -66,12 +73,14 @@ async function main(): Promise<number> {
   }
 
   const layout = dataLayout();
-  const catalog = await loadCatalog(layout.catalog);
+  const site = siteLayout(layout, values.site);
+  const config = readSiteConfig(site);
+  const catalog = await loadCatalog(site.catalog);
   const order = catalog.lines.map((l) => l.id);
-  const paths = await loadPaths(layout.catalog, new Set(order));
+  const paths = await loadPaths(site.catalog, new Set(order));
   const lines = select(catalog, ids);
 
-  const extract = await requireFreshRailExtract(layout);
+  const extract = await requireFreshRailExtract(layout, config.osmSource);
   const meta = (await readExtractMeta(extract))!;
   const started = Date.now();
   const network = await loadRailNetwork(extract);
@@ -80,7 +89,7 @@ async function main(): Promise<number> {
     const all = { ...paths.lines };
     try {
       const report = JSON.parse(
-        await readFile(join(layout.cache, 'matching', 'report.json'), 'utf8'),
+        await readFile(join(site.matchingCache, 'report.json'), 'utf8'),
       ) as { lines: ReturnType<Matcher['match']>[] };
       for (const result of report.lines)
         if (result.path && lines.some((l) => l.id === result.id))
@@ -152,9 +161,9 @@ async function main(): Promise<number> {
       };
       count++;
     }
-    await saveCatalog(layout.catalog, catalog);
-    await savePaths(layout.catalog, paths, order);
-    console.log(`confirmed ${count} line(s) → ${layout.catalog}`);
+    await saveCatalog(site.catalog, catalog);
+    await savePaths(site.catalog, paths, order);
+    console.log(`confirmed ${count} line(s) → ${site.catalog}`);
     return 0;
   }
 
@@ -163,7 +172,7 @@ async function main(): Promise<number> {
     sha256: meta.source.sha256,
     header: meta.header,
   });
-  const dir = join(layout.cache, 'matching');
+  const dir = site.matchingCache;
   await mkdir(dir, { recursive: true });
   await writeFile(
     join(dir, 'report.json'),

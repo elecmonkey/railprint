@@ -23,9 +23,9 @@ define.fmt({
   singleQuote: true,
   // Generated with one line per catalog line; keep that layout.
   ignorePatterns: [
-    'data/catalog/paths.json',
+    'data/sites/*/catalog/paths.json',
     'data/sources.lock.json',
-    'data/release/**',
+    'data/sites/*/release/**',
     'packages/basemap/assets/**',
   ],
 });

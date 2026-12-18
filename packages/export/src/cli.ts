@@ -2,20 +2,22 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, extname, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
-import { dataLayout } from '@railprint/layout';
+import { dataLayout, DEFAULT_SITE, siteLayout } from '@railprint/layout';
 import { themes } from '@railprint/style';
 import { renderExport, type ImageFormat } from './index.ts';
 
 const USAGE = `Usage: railprint-export [options]
 
-Render every line of data/release/ on a flat map (Lambert conformal conic)
-with terrain, rivers and lakes, as an image fitted to the network.
+Render every line of data/sites/<site>/release/ on a flat map (Lambert
+conformal conic) with terrain, rivers and lakes, as an image fitted to the
+network.
 
+  --site <id>      Site id under data/sites/ (${DEFAULT_SITE})
   --width <px>     Width in CSS pixels; styles are sized as on screen (3000)
   --scale <n>      Device pixels per CSS pixel (3)
   --theme <name>   light or dark (light)
   --out <file>     Output file; .webp, .jpg or .png sets the format
-                   (data/cache/export/railprint-<theme>.webp)
+                   (data/cache/export/<site>/railprint-<theme>.webp)
   --labels         Draw stations and their names in the web app's fonts
                    (needs \`pnpm font fetch\`)
   --label-scale <n>  Size of the names relative to the web app's (3)
@@ -25,6 +27,7 @@ with terrain, rivers and lakes, as an image fitted to the network.
 async function main(): Promise<number> {
   const { values } = parseArgs({
     options: {
+      site: { type: 'string', default: DEFAULT_SITE },
       width: { type: 'string', default: '3000' },
       scale: { type: 'string', default: '3' },
       theme: { type: 'string', default: 'light' },
@@ -48,9 +51,10 @@ async function main(): Promise<number> {
     return 1;
   }
   const layout = dataLayout();
+  const site = siteLayout(layout, values.site);
   const out = values.out
     ? resolve(values.out)
-    : join(layout.cache, 'export', `railprint-${theme.name}.webp`);
+    : join(site.exportCache, `railprint-${theme.name}.webp`);
   const ext = extname(out).slice(1).toLowerCase();
   const format = (ext === 'jpeg' ? 'jpg' : ext) as ImageFormat;
   if (!['webp', 'jpg', 'png'].includes(format)) {
@@ -60,6 +64,7 @@ async function main(): Promise<number> {
   const started = Date.now();
   const result = await renderExport({
     layout,
+    site,
     theme,
     width,
     scale,

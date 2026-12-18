@@ -71,6 +71,24 @@
       "sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9",
       "etag": "\"b7137eeea8cf569766b4475eb8f6b47f83709af2c2c4289c080466b51f3f60a5\""
     },
+    "noto-sans-jp": {
+      "id": "noto-sans-jp",
+      "url": "https://github.com/google/fonts/raw/main/ofl/notosansjp/NotoSansJP%5Bwght%5D.ttf",
+      "resolvedUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosansjp/NotoSansJP%5Bwght%5D.ttf",
+      "path": "fonts/NotoSansJP[wght].ttf",
+      "bytes": 9589900,
+      "sha256": "c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f",
+      "etag": "\"383ebd20da36210f5aa2c2a50f1bb09d48481c9b454ee6853a716c6b50b2c0bf\""
+    },
+    "noto-sans-jp-license": {
+      "id": "noto-sans-jp-license",
+      "url": "https://github.com/google/fonts/raw/main/ofl/notosansjp/OFL.txt",
+      "resolvedUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosansjp/OFL.txt",
+      "path": "fonts/NotoSansJP-OFL.txt",
+      "bytes": 4388,
+      "sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9",
+      "etag": "\"b7137eeea8cf569766b4475eb8f6b47f83709af2c2c4289c080466b51f3f60a5\""
+    },
     "noto-sans-sc": {
       "id": "noto-sans-sc",
       "url": "https://github.com/google/fonts/raw/main/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf",

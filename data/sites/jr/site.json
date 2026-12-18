@@ -1,0 +1,25 @@
+{
+  "path": "/jr/",
+  "title": "Japan Railway",
+  "heading": {
+    "name": "Japan Railway"
+  },
+  "lang": "zh-Hans",
+  "osmSource": "osm-japan",
+  "bounds": [139.3, 41.3, 145.9, 45.6],
+  "fonts": [
+    {
+      "source": "noto-sans-sc",
+      "family": "Railprint SC",
+      "characters": "characters.txt",
+      "file": "railprint-sc.woff2"
+    },
+    {
+      "source": "noto-sans-jp",
+      "family": "Railprint JP",
+      "characters": "characters.ja.txt",
+      "file": "railprint-jp.woff2",
+      "lang": "ja"
+    }
+  ]
+}

@@ -208,6 +208,32 @@
         "url": "https://openfontlicense.org/"
       },
       "notes": "Shipped next to the cut-down font, as the OFL requires."
+    },
+    {
+      "id": "noto-sans-jp",
+      "title": "Noto Sans JP, variable weight",
+      "provider": "Google Fonts",
+      "url": "https://github.com/google/fonts/raw/main/ofl/notosansjp/NotoSansJP%5Bwght%5D.ttf",
+      "path": "fonts/NotoSansJP[wght].ttf",
+      "license": {
+        "id": "OFL-1.1",
+        "attribution": "Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'",
+        "url": "https://openfontlicense.org/"
+      },
+      "notes": "Japanese text on the JR site; `pnpm release --site jr` lists the characters used."
+    },
+    {
+      "id": "noto-sans-jp-license",
+      "title": "Noto Sans JP licence text",
+      "provider": "Google Fonts",
+      "url": "https://github.com/google/fonts/raw/main/ofl/notosansjp/OFL.txt",
+      "path": "fonts/NotoSansJP-OFL.txt",
+      "license": {
+        "id": "OFL-1.1",
+        "attribution": "Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'",
+        "url": "https://openfontlicense.org/"
+      },
+      "notes": "Shipped next to the cut-down font, as the OFL requires."
     }
   ]
 }

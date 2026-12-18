@@ -78,8 +78,9 @@ export function fitPoints(
   height: number,
   points: readonly [number, number][],
   padding: Padding,
+  fallback: Bounds = DEFAULT_BOUNDS,
 ): View {
-  if (!points.length) return fitView(width, height);
+  if (!points.length) return fitView(width, height, fallback);
   let west = Infinity;
   let south = Infinity;
   let east = -Infinity;
