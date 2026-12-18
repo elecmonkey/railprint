@@ -1,17 +1,20 @@
 {
   "osm": {
     "source": "osm-japan",
-    "sha256": ""
+    "sha256": "8510cbba637635d7bd2af9c340cf9d66985d3989145503a27e9d83e72728640b",
+    "timestamp": "2026-12-01T20:58:13.000Z",
+    "sequence": 4987
   },
   "attribution": "© OpenStreetMap contributors",
+  "license": "ODbL-1.0",
   "counts": {
-    "lines": 0,
-    "stations": 0,
-    "endpoints": 0,
-    "lengthKm": 0
+    "lines": 18,
+    "stations": 255,
+    "endpoints": 29,
+    "lengthKm": 2197
   },
   "bytes": {
-    "lines": 43,
-    "stations": 43
+    "lines": 681177,
+    "stations": 59859
   }
 }

@@ -1,4 +1,349 @@
 {
   "version": 2,
-  "lines": []
+  "lines": [
+    {
+      "id": "北海道新幹線/新青森-新函館北斗",
+      "name": "北海道新幹線",
+      "from": "新青森",
+      "to": "新函館北斗",
+      "category": "emu",
+      "osm": {
+        "from": "node/3921354047",
+        "to": "node/8403376250",
+        "relations": [
+          {
+            "id": 5947648,
+            "name": "北海道新幹線"
+          }
+        ],
+        "confirmed": "2026-12-18",
+        "fixedRelations": true
+      }
+    },
+    {
+      "id": "道南いさりび鉄道線/五稜郭-木古内",
+      "name": "道南いさりび鉄道線",
+      "from": "五稜郭",
+      "to": "木古内",
+      "category": "conventional",
+      "osm": {
+        "from": "node/2666542740",
+        "to": "node/13667452288",
+        "relations": [
+          {
+            "id": 1827966,
+            "name": "道南いさりび鉄道線"
+          }
+        ],
+        "confirmed": "2026-12-18",
+        "fixedRelations": true
+      }
+    },
+    {
+      "id": "函館本線/函館-旭川",
+      "name": "函館本線",
+      "from": "函館",
+      "to": "旭川",
+      "category": "conventional",
+      "osm": {
+        "from": "node/8206074563",
+        "to": "node/264430273",
+        "relations": [
+          {
+            "id": 1821359,
+            "name": "函館本線"
+          }
+        ],
+        "fixedRelations": true,
+        "confirmed": "2026-12-18"
+      }
+    },
+    {
+      "id": "函館本線（藤城支線）/七飯-大沼",
+      "name": "函館本線（藤城支線）",
+      "from": "七飯",
+      "to": "大沼",
+      "category": "conventional",
+      "osm": {
+        "from": "node/11063575389",
+        "to": "node/11796044377",
+        "relations": [
+          {
+            "id": 1821359,
+            "name": "函館本線"
+          }
+        ],
+        "fixedRelations": true,
+        "confirmed": "2026-12-18"
+      },
+      "notes": ["由七飯-[藤城] 与 [藤城]-大沼 拼接确认，锁定走东侧藤城支线"]
+    },
+    {
+      "id": "函館本線（砂原支線）/大沼-森",
+      "name": "函館本線（砂原支線）",
+      "from": "大沼",
+      "to": "森",
+      "category": "conventional",
+      "osm": {
+        "from": "node/11796044377",
+        "to": "node/8405048818",
+        "relations": [
+          {
+            "id": 1821359,
+            "name": "函館本線"
+          }
+        ],
+        "fixedRelations": true,
+        "confirmed": "2026-12-18"
+      },
+      "notes": ["由大沼-鹿部 与 鹿部-森 拼接确认，锁定走海侧砂原支线"]
+    },
+    {
+      "id": "室蘭本線/長万部-岩見沢",
+      "name": "室蘭本線",
+      "from": "長万部",
+      "to": "岩見沢",
+      "category": "conventional",
+      "osm": {
+        "from": "node/8403376245",
+        "to": "node/6374722000",
+        "relations": [
+          {
+            "id": 1821601,
+            "name": "室蘭本線"
+          }
+        ],
+        "confirmed": "2026-12-18",
+        "fixedRelations": true
+      }
+    },
+    {
+      "id": "室蘭本線（室蘭支線）/東室蘭-室蘭",
+      "name": "室蘭本線（室蘭支線）",
+      "from": "東室蘭",
+      "to": "室蘭",
+      "category": "conventional",
+      "osm": {
+        "from": "node/8403376217",
+        "to": "node/264425763",
+        "relations": [
+          {
+            "id": 12288053,
+            "name": "Muroran Line (Muroran Branch)"
+          }
+        ],
+        "confirmed": "2026-12-18",
+        "fixedRelations": true
+      }
+    },
+    {
+      "id": "札沼線/桑園-北海道医療大学",
+      "name": "札沼線",
+      "from": "桑園",
+      "to": "北海道医療大学",
+      "category": "conventional",
+      "osm": {
+        "from": "node/6060517713",
+        "to": "node/264455204",
+        "relations": [
+          {
+            "id": 6145843,
+            "name": "札沼線"
+          }
+        ],
+        "confirmed": "2026-12-18",
+        "fixedRelations": true
+      }
+    },
+    {
+      "id": "日高本線/苫小牧-鵡川",
+      "name": "日高本線",
+      "from": "苫小牧",
+      "to": "鵡川",
+      "category": "conventional",
+      "osm": {
+        "from": "node/5358035701",
+        "to": "node/264454150",
+        "relations": [
+          {
+            "id": 1827941,
+            "name": "日高本線"
+          }
+        ],
+        "confirmed": "2026-12-18",
+        "fixedRelations": true
+      }
+    },
+    {
+      "id": "千歳線/沼ノ端-白石",
+      "name": "千歳線",
+      "from": "沼ノ端",
+      "to": "白石",
+      "category": "conventional",
+      "osm": {
+        "from": "node/5541634993",
+        "to": "node/4086807436",
+        "relations": [
+          {
+            "id": 1821600,
+            "name": "JR千歳線"
+          }
+        ],
+        "confirmed": "2026-12-18",
+        "fixedRelations": true
+      }
+    },
+    {
+      "id": "千歳線（空港支線）/南千歳-新千歳空港",
+      "name": "千歳線（空港支線）",
+      "from": "南千歳",
+      "to": "新千歳空港",
+      "category": "conventional",
+      "osm": {
+        "from": "node/7109472826",
+        "to": "node/8084423482",
+        "relations": [
+          {
+            "id": 21011961,
+            "name": "JR千歳線空港支線"
+          }
+        ],
+        "confirmed": "2026-12-18",
+        "fixedRelations": true
+      }
+    },
+    {
+      "id": "石勝線/南千歳-新得",
+      "name": "石勝線",
+      "from": "南千歳",
+      "to": "新得",
+      "category": "conventional",
+      "osm": {
+        "from": "node/7109472826",
+        "to": "node/8463602403",
+        "relations": [
+          {
+            "id": 1821709,
+            "name": "石勝線"
+          }
+        ],
+        "confirmed": "2026-12-18",
+        "fixedRelations": true
+      }
+    },
+    {
+      "id": "根室本線/滝川-富良野",
+      "name": "根室本線",
+      "from": "滝川",
+      "to": "富良野",
+      "category": "conventional",
+      "osm": {
+        "from": "node/264417990",
+        "to": "node/264430570",
+        "relations": [
+          {
+            "id": 1821708,
+            "name": "根室本線"
+          }
+        ],
+        "confirmed": "2026-12-18",
+        "fixedRelations": true
+      }
+    },
+    {
+      "id": "根室本線/新得-根室",
+      "name": "根室本線",
+      "from": "新得",
+      "to": "根室",
+      "category": "conventional",
+      "osm": {
+        "from": "node/8463602403",
+        "to": "node/264438566",
+        "relations": [
+          {
+            "id": 1821708,
+            "name": "根室本線"
+          }
+        ],
+        "confirmed": "2026-12-18",
+        "fixedRelations": true
+      }
+    },
+    {
+      "id": "富良野線/富良野-旭川",
+      "name": "富良野線",
+      "from": "富良野",
+      "to": "旭川",
+      "category": "conventional",
+      "osm": {
+        "from": "node/264430570",
+        "to": "node/264430273",
+        "relations": [
+          {
+            "id": 1827885,
+            "name": "富良野線 (Furano-sen)"
+          }
+        ],
+        "confirmed": "2026-12-18",
+        "fixedRelations": true
+      }
+    },
+    {
+      "id": "宗谷本線/旭川-稚内",
+      "name": "宗谷本線",
+      "from": "旭川",
+      "to": "稚内",
+      "category": "conventional",
+      "osm": {
+        "from": "node/264430273",
+        "to": "node/264455577",
+        "relations": [
+          {
+            "id": 1827909,
+            "name": "宗谷本線"
+          }
+        ],
+        "confirmed": "2026-12-18",
+        "fixedRelations": true
+      }
+    },
+    {
+      "id": "石北本線/新旭川-網走",
+      "name": "石北本線",
+      "from": "新旭川",
+      "to": "網走",
+      "category": "conventional",
+      "osm": {
+        "from": "node/6063546673",
+        "to": "node/4837965683",
+        "relations": [
+          {
+            "id": 1827889,
+            "name": "石北本線"
+          }
+        ],
+        "confirmed": "2026-12-18",
+        "fixedRelations": true
+      }
+    },
+    {
+      "id": "釧網本線/東釧路-網走",
+      "name": "釧網本線",
+      "from": "東釧路",
+      "to": "網走",
+      "category": "conventional",
+      "osm": {
+        "from": "node/264438131",
+        "to": "node/4837965683",
+        "relations": [
+          {
+            "id": 1827904,
+            "name": "釧網本線"
+          }
+        ],
+        "confirmed": "2026-12-18",
+        "fixedRelations": true
+      }
+    }
+  ]
 }
