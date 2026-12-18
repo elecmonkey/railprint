@@ -18,7 +18,8 @@
         ],
         "confirmed": "2026-12-18",
         "fixedRelations": true
-      }
+      },
+      "lang": "ja"
     },
     {
       "id": "道南いさりび鉄道線/五稜郭-木古内",
@@ -37,7 +38,8 @@
         ],
         "confirmed": "2026-12-18",
         "fixedRelations": true
-      }
+      },
+      "lang": "ja"
     },
     {
       "id": "函館本線/函館-旭川",
@@ -56,7 +58,8 @@
         ],
         "fixedRelations": true,
         "confirmed": "2026-12-18"
-      }
+      },
+      "lang": "ja"
     },
     {
       "id": "函館本線（藤城支線）/七飯-大沼",
@@ -76,7 +79,8 @@
         "fixedRelations": true,
         "confirmed": "2026-12-18"
       },
-      "notes": ["由七飯-[藤城] 与 [藤城]-大沼 拼接确认，锁定走东侧藤城支线"]
+      "notes": ["由七飯-[藤城] 与 [藤城]-大沼 拼接确认，锁定走东侧藤城支线"],
+      "lang": "ja"
     },
     {
       "id": "函館本線（砂原支線）/大沼-森",
@@ -96,7 +100,8 @@
         "fixedRelations": true,
         "confirmed": "2026-12-18"
       },
-      "notes": ["由大沼-鹿部 与 鹿部-森 拼接确认，锁定走海侧砂原支线"]
+      "notes": ["由大沼-鹿部 与 鹿部-森 拼接确认，锁定走海侧砂原支线"],
+      "lang": "ja"
     },
     {
       "id": "室蘭本線/長万部-岩見沢",
@@ -115,7 +120,8 @@
         ],
         "confirmed": "2026-12-18",
         "fixedRelations": true
-      }
+      },
+      "lang": "ja"
     },
     {
       "id": "室蘭本線（室蘭支線）/東室蘭-室蘭",
@@ -134,7 +140,8 @@
         ],
         "confirmed": "2026-12-18",
         "fixedRelations": true
-      }
+      },
+      "lang": "ja"
     },
     {
       "id": "札沼線/桑園-北海道医療大学",
@@ -153,7 +160,8 @@
         ],
         "confirmed": "2026-12-18",
         "fixedRelations": true
-      }
+      },
+      "lang": "ja"
     },
     {
       "id": "日高本線/苫小牧-鵡川",
@@ -172,7 +180,8 @@
         ],
         "confirmed": "2026-12-18",
         "fixedRelations": true
-      }
+      },
+      "lang": "ja"
     },
     {
       "id": "千歳線/沼ノ端-白石",
@@ -191,7 +200,8 @@
         ],
         "confirmed": "2026-12-18",
         "fixedRelations": true
-      }
+      },
+      "lang": "ja"
     },
     {
       "id": "千歳線（空港支線）/南千歳-新千歳空港",
@@ -210,7 +220,8 @@
         ],
         "confirmed": "2026-12-18",
         "fixedRelations": true
-      }
+      },
+      "lang": "ja"
     },
     {
       "id": "石勝線/南千歳-新得",
@@ -229,7 +240,8 @@
         ],
         "confirmed": "2026-12-18",
         "fixedRelations": true
-      }
+      },
+      "lang": "ja"
     },
     {
       "id": "根室本線/滝川-富良野",
@@ -248,7 +260,8 @@
         ],
         "confirmed": "2026-12-18",
         "fixedRelations": true
-      }
+      },
+      "lang": "ja"
     },
     {
       "id": "根室本線/新得-根室",
@@ -267,7 +280,8 @@
         ],
         "confirmed": "2026-12-18",
         "fixedRelations": true
-      }
+      },
+      "lang": "ja"
     },
     {
       "id": "富良野線/富良野-旭川",
@@ -286,7 +300,8 @@
         ],
         "confirmed": "2026-12-18",
         "fixedRelations": true
-      }
+      },
+      "lang": "ja"
     },
     {
       "id": "宗谷本線/旭川-稚内",
@@ -305,7 +320,8 @@
         ],
         "confirmed": "2026-12-18",
         "fixedRelations": true
-      }
+      },
+      "lang": "ja"
     },
     {
       "id": "石北本線/新旭川-網走",
@@ -324,7 +340,8 @@
         ],
         "confirmed": "2026-12-18",
         "fixedRelations": true
-      }
+      },
+      "lang": "ja"
     },
     {
       "id": "釧網本線/東釧路-網走",
@@ -343,7 +360,8 @@
         ],
         "confirmed": "2026-12-18",
         "fixedRelations": true
-      }
+      },
+      "lang": "ja"
     }
   ]
 }

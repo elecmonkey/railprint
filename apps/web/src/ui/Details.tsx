@@ -64,7 +64,7 @@ function LineDetails({
         <span className={styles.icon}>
           <LineIcon line={line} />
         </span>
-        <h2>{p.name}</h2>
+        <h2 lang={p.lang}>{p.name}</h2>
         <p className={styles.route}>
           <Route line={line} />
         </p>
@@ -95,7 +95,7 @@ function LineDetails({
             target="_blank"
             rel="noreferrer"
           >
-            OSM：{r.name}
+            OSM：<span lang={p.lang}>{r.name}</span>
           </a>
         ))}
       </div>
@@ -149,7 +149,8 @@ function StationDetails({
           className={styles.back}
           onClick={() => onSelect({ line: from.properties.id })}
         >
-          ‹ {from.properties.name} <Route line={from} dash="—" />
+          ‹ <span lang={from.properties.lang}>{from.properties.name}</span>{' '}
+          <Route line={from} dash="—" />
         </button>
       )}
       <header className={styles.header}>
@@ -194,7 +195,7 @@ function LineRow({ line, onClick }: { line: RenderLine; onClick: () => void }) {
           className={styles.swatch}
           style={{ background: `var(--rp-line-${p.category})` }}
         />
-        <span>{p.name}</span>
+        <span lang={p.lang}>{p.name}</span>
         <span className={styles.muted}>
           <Route line={line} dash="—" />
         </span>

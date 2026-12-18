@@ -6,6 +6,8 @@ export interface ReleaseLineProperties {
   category: LineCategory;
   id: string;
   name: string;
+  /** Language of `name` when it is not Simplified Chinese, e.g. ja. */
+  lang?: string;
   from: string;
   to: string;
   /** Language of an endpoint's local name, e.g. zh-HK. */

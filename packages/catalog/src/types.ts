@@ -5,6 +5,8 @@
  * track paths, see paths.ts).
  */
 
+import type { StationLang } from './stations.ts';
+
 /** How a line is drawn and routed. */
 export const LINE_CATEGORIES = ['emu', 'conventional', 'link'] as const;
 /** emu: lines with 动车 (red); conventional: 普速 (black); link: 联络线 (grey). */
@@ -48,6 +50,8 @@ export interface CatalogLine {
   id: string;
   /** Display name, e.g. 西延高铁. */
   name: string;
+  /** Language of `name` when it is not Simplified Chinese, e.g. `ja`. */
+  lang?: StationLang;
   /** Endpoint in catalog notation, see endpoint.ts. */
   from: string;
   to: string;

@@ -42,7 +42,9 @@ function LineSummary({ line }: { line: RenderLine }) {
       <span className={styles.icon}>
         <LineIcon line={line} />
       </span>
-      <p className={styles.name}>{p.name}</p>
+      <p className={styles.name} lang={p.lang}>
+        {p.name}
+      </p>
       <p className={styles.detail}>
         <span>
           <Route line={line} />

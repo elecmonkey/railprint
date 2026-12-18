@@ -1,4 +1,5 @@
 import { lineId, parseEndpoint } from './endpoint.ts';
+import { STATION_LANGS, type StationLang } from './stations.ts';
 import {
   LINE_CATEGORIES,
   type Catalog,
@@ -27,6 +28,7 @@ const isNonEmpty = (v: unknown): v is string =>
 const LINE_KEYS = new Set([
   'id',
   'name',
+  'lang',
   'from',
   'to',
   'category',
@@ -192,12 +194,23 @@ export function parseCatalog(json: unknown): Catalog {
       );
       return;
     }
+    let lang: StationLang | undefined;
+    if (raw.lang !== undefined) {
+      if (STATION_LANGS.includes(raw.lang as StationLang)) {
+        lang = raw.lang as StationLang;
+      } else {
+        problems.push(
+          `${label}.lang must be one of ${STATION_LANGS.join(', ')}`,
+        );
+      }
+    }
     const notes = checkStringList(raw.notes, `${label}.notes`, problems);
     const osm = checkOsm(raw.osm, `${label}.osm`, problems);
 
     lines.push({
       id: raw.id,
       name: raw.name,
+      ...(lang ? { lang } : {}),
       from: raw.from,
       to: raw.to,
       category: raw.category as LineCategory,

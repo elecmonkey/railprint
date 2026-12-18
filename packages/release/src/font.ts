@@ -26,6 +26,7 @@ const isCJK = (c: string) => {
 export interface ShownText {
   lines: {
     name: string;
+    lang?: string;
     from: string;
     to: string;
     fromLang?: string;
@@ -56,7 +57,7 @@ export async function shownCharacters(
 ): Promise<string> {
   const texts: string[] = [];
   for (const l of release.lines) {
-    texts.push(l.name, ...l.relations.map((r) => r.name));
+    if (!l.lang) texts.push(l.name, ...l.relations.map((r) => r.name));
     if (!l.fromLang) texts.push(l.from);
     if (!l.toLang) texts.push(l.to);
   }
@@ -80,6 +81,7 @@ export function localCharacters(release: ShownText, lang: string): string {
   const texts: string[] = [];
   for (const s of release.stations) if (s.lang === lang) texts.push(s.name);
   for (const l of release.lines) {
+    if (l.lang === lang) texts.push(l.name, ...l.relations.map((r) => r.name));
     if (l.fromLang === lang) texts.push(l.from);
     if (l.toLang === lang) texts.push(l.to);
   }

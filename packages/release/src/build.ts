@@ -28,6 +28,8 @@ export type StationKind = 'station' | 'junction' | 'marker';
 export interface ReleaseLine {
   id: string;
   name: string;
+  /** Language of `name` when it is not Simplified Chinese. */
+  lang?: StationLang;
   category: LineCategory;
   /** Endpoints as written in the catalog: a junction is `<name>`, a marker `[name]`. */
   from: string;
@@ -257,6 +259,7 @@ export function buildRelease(
     lines.push({
       id: line.id,
       name: line.name,
+      ...(line.lang ? { lang: line.lang } : {}),
       category: line.category,
       from: formatEndpoint(parseEndpoint(line.from)),
       to: formatEndpoint(parseEndpoint(line.to)),
