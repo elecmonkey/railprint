@@ -67,3 +67,25 @@ test('lists the characters of local names by language', () => {
   );
   expect(localCharacters(release, 'ja')).toBe('');
 });
+
+test('shownCharacters excludes lang-tagged local station names and endpoints', async () => {
+  const root = fileURLToPath(new URL('../../..', import.meta.url));
+  const shown = await shownCharacters(root, {
+    lines: [
+      {
+        name: '宗谷',
+        from: '旭川',
+        to: 'ニセコ',
+        toLang: 'ja',
+        relations: [],
+      },
+    ],
+    stations: [{ name: 'ニセコ', zh: '二世古', lang: 'ja' }],
+  });
+  expect(shown).not.toContain('ニ');
+  expect(shown).not.toContain('セ');
+  expect(shown).not.toContain('コ');
+  expect(shown).toContain('二');
+  expect(shown).toContain('世');
+  expect(shown).toContain('古');
+});

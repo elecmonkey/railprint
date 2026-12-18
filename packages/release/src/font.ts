@@ -55,9 +55,15 @@ export async function shownCharacters(
   release: ShownText,
 ): Promise<string> {
   const texts: string[] = [];
-  for (const l of release.lines)
-    texts.push(l.name, l.from, l.to, ...l.relations.map((r) => r.name));
-  for (const s of release.stations) texts.push(s.name, s.zh ?? '');
+  for (const l of release.lines) {
+    texts.push(l.name, ...l.relations.map((r) => r.name));
+    if (!l.fromLang) texts.push(l.from);
+    if (!l.toLang) texts.push(l.to);
+  }
+  for (const s of release.stations) {
+    if (!s.lang) texts.push(s.name);
+    if (s.zh) texts.push(s.zh);
+  }
   for (const dir of UI_DIRS)
     for await (const file of sourceFiles(join(root, dir)))
       texts.push(await readFile(file, 'utf8'));
