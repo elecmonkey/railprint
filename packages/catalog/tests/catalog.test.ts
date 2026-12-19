@@ -54,6 +54,27 @@ test('accepts an OSM block', () => {
   expect(parseRef('way/2')).toEqual({ type: 'way', id: 2 });
 });
 
+test('accepts and validates line station curation', () => {
+  const stations = { add: ['node/10'], remove: ['way/20'] };
+  expect(
+    parseCatalog({ version: 2, lines: [{ ...line, stations }] }).lines[0]
+      ?.stations,
+  ).toEqual(stations);
+  // Empty add/remove lists are dropped.
+  expect(
+    parseCatalog({
+      version: 2,
+      lines: [{ ...line, stations: { add: [], remove: [] } }],
+    }).lines[0],
+  ).toEqual(line);
+  expect(() =>
+    parseCatalog({
+      version: 2,
+      lines: [{ ...line, stations: { remove: ['bad'] } }],
+    }),
+  ).toThrow(/stations\.remove must be a list of node\/<id> or way\/<id>/);
+});
+
 test('collects every problem at once', () => {
   try {
     parseCatalog({

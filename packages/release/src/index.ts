@@ -1,15 +1,23 @@
 export {
   buildRelease,
   ReleaseError,
-  MEMBER_RADIUS_M,
-  OFF_TRACK_REACH_M,
-  OFF_TRACK_SEARCH_M,
-  ON_TRACK_REACH_M,
   type Release,
   type ReleaseLine,
   type ReleaseStation,
   type StationKind,
 } from './build.ts';
+export {
+  addStation,
+  curation,
+  MEMBER_RADIUS_M,
+  nearTrack,
+  ON_LINE_M,
+  onTrack,
+  relationMembers,
+  STATION_RULES,
+  type StationContext,
+  type StationRule,
+} from './rules.ts';
 export {
   featureCollection,
   lineFeature,

@@ -26,6 +26,11 @@ Run `pnpm run catalog check` after editing.
     "fixedRelations": true, // optional: the author chose `relations`; routing keeps them
     "confirmed": "2026-11-23",
   },
+  "stations": {
+    // optional: line-level curation applied after station rules
+    "add": ["node/123456"], // OSM stations forced onto this line
+    "remove": ["node/789012"], // OSM stations removed from this line (and their duplicates)
+  },
   "notes": ["…"], // optional: remarks and open questions
 }
 ```
@@ -53,6 +58,17 @@ Run `pnpm run catalog check` after editing.
 ### IDs
 
 `id` is `<name>/<from>-<to>` with the endpoints as written (`蔡歌联络线/<K141>-歌乐山`), and validation enforces it: when a line's name or endpoints change, its id changes too, and the line's entry in `paths.json` is renamed with it.
+
+### Station curation
+
+`pnpm release` finds stations along each line through an ordered `StationRule` pipeline in `packages/release/src/rules.ts` (`STATION_RULES`):
+
+1. `relationMembers` — member stations (and `stop_position` nodes resolved to same-name stations) of the line's OSM relations within 2 km of the path.
+2. `onTrack` — place nodes lying directly on the path's track nodes.
+3. `nearTrack` — stations and halts within 60 m of the drawn track (skipping `emu` lines that already have listed members, and stations claimed by another `route=railway` relation unless they are catalog endpoints).
+4. `curation` — applies each line's optional `stations: { add, remove }` last, so manual curation always wins. `add` forces an OSM place onto the line; `remove` strips it and any same-name OSM duplicate (`node` + `way` within 2 km) from that line.
+
+Use `stations` for line-specific OSM errors (a closed station still tagged, a parallel-line station caught by geometry, or a missing station) rather than tweaking general rules.
 
 ## Station names
 
@@ -89,6 +105,7 @@ A station whose local name is not written in Simplified Chinese is listed in `st
 - endpoints parse in the notation above, and differ from each other
 - `category` is one of the three values; no unknown fields
 - `osm` references are `node/<id>` or `way/<id>`; a confirmed line has both endpoints
+- `stations.add` / `stations.remove` (when present) are lists of `node/<id>` or `way/<id>`
 - `stations.json` entries have a local name, a different Chinese name and a known `lang`; lines ending at them use the local name
 
 ## History

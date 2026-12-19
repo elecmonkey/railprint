@@ -41,6 +41,16 @@ export interface LineOsm {
   confirmed?: string;
 }
 
+/**
+ * The author's curation of the stations on a line, applied after the rules
+ * that find them: OSM stations to add and to remove. Written by hand, after
+ * checking the line's real station list.
+ */
+export interface LineStations {
+  add?: OsmRef[];
+  remove?: OsmRef[];
+}
+
 export interface CatalogLine {
   /**
    * Stable identifier, `<name>/<from>-<to>` when created. Never changed
@@ -57,6 +67,7 @@ export interface CatalogLine {
   to: string;
   category: LineCategory;
   osm?: LineOsm;
+  stations?: LineStations;
   /** Free-form remarks, including open questions for review. */
   notes?: string[];
 }

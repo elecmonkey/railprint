@@ -29,6 +29,9 @@ const URBAN_STATION = new Set([
   'funicular',
 ]);
 
+/** A stop position stands for the same-named station this close to it. */
+const STOP_POSITION_M = 500;
+
 /** Bit flags describing a track way. */
 export const WayFlag = {
   /** service=yard|siding|spur|crossover */
@@ -154,6 +157,11 @@ export async function loadRailNetwork(path: string): Promise<RailNetwork> {
   const lon = new Growable(Float64Array, 1 << 22);
   const lat = new Growable(Float64Array, 1 << 22);
   const placeNodes: { id: number; tags: Tags }[] = [];
+  /** `public_transport=stop_position` nodes: where a train stops, named like its station. */
+  const stopNodes = new Map<
+    number,
+    { names: string[]; lon: number; lat: number }
+  >();
   const placeWays: { id: number; tags: Tags; nodes: number[] }[] = [];
   const wayIds = new Growable(Float64Array, 1 << 19);
   const flags = new Growable(Uint8Array, 1 << 19);
@@ -181,6 +189,10 @@ export async function loadRailNetwork(path: string): Promise<RailNetwork> {
       lon.push(x);
       lat.push(y);
       if (tags && isPlace(tags)) placeNodes.push({ id, tags });
+      else if (tags && tags.public_transport === 'stop_position') {
+        const names = namesOf(tags);
+        if (names.length) stopNodes.set(id, { names, lon: x, lat: y });
+      }
     },
     way(way) {
       if (way.id <= lastWayId)
@@ -289,12 +301,44 @@ export async function loadRailNetwork(path: string): Promise<RailNetwork> {
   const placeIndex = new Map(
     places.map((p, i) => [`${p.osm.type}/${p.osm.id}`, i]),
   );
+  const placesByName = new Map<string, number[]>();
+  places.forEach((p, i) => {
+    if (p.railway !== 'station' && p.railway !== 'halt') return;
+    for (const name of p.names) {
+      const list = placesByName.get(name);
+      if (list) list.push(i);
+      else placesByName.set(name, [i]);
+    }
+  });
+  /** The same-named station within STOP_POSITION_M of a stop position. */
+  const stationOfStop = (stop: {
+    names: string[];
+    lon: number;
+    lat: number;
+  }) => {
+    let best: number | undefined;
+    let bestDistance = STOP_POSITION_M;
+    for (const name of stop.names) {
+      for (const i of placesByName.get(name) ?? []) {
+        const d = haversine(stop.lon, stop.lat, places[i]!.lon, places[i]!.lat);
+        if (d < bestDistance) {
+          bestDistance = d;
+          best = i;
+        }
+      }
+    }
+    return best;
+  };
   const relations: RailRelation[] = rawRelations.map((relation) => {
     const members: number[] = [];
     const memberPlaces: number[] = [];
     for (const member of relation.members) {
       if (member.type === 'relation') continue;
-      const place = placeIndex.get(`${member.type}/${member.ref}`);
+      let place = placeIndex.get(`${member.type}/${member.ref}`);
+      if (place === undefined && member.type === 'node') {
+        const stop = stopNodes.get(member.ref);
+        if (stop) place = stationOfStop(stop);
+      }
       if (place !== undefined) memberPlaces.push(place);
       if (member.type !== 'way') continue;
       const w = binarySearch(ways, member.ref);

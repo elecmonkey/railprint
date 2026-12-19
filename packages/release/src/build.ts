@@ -10,13 +10,18 @@ import {
   type StationsFile,
 } from '@railprint/catalog';
 import { placeKey } from '@railprint/matching';
+import { projectOnSegment } from './geometry.ts';
+import {
+  PLACE_KIND,
+  STATION_RULES,
+  type StationContext,
+  type StationRule,
+} from './rules.ts';
 import {
   haversine,
   nodeIndexOf,
-  reachable,
   TrackNodeIndex,
   walkWay,
-  WayFlag,
   wayIndexOf,
   type RailNetwork,
   type RailPlace,
@@ -77,59 +82,17 @@ function shownName(endpoint: { name: string; kind: StationKind }): string {
     : formatEndpoint(endpoint);
 }
 
-/** A relation's member station belongs to a line within this distance of its path. */
-export const MEMBER_RADIUS_M = 2000;
-/** Track distance searched from a place node lying on the track. */
-export const ON_TRACK_REACH_M = 200;
-/** Straight-line radius for finding the track near an off-track place. */
-export const OFF_TRACK_SEARCH_M = 1000;
-/** Track distance searched from the track nodes nearest an off-track place. */
-export const OFF_TRACK_REACH_M = 1000;
-/** Track nodes this much farther than the nearest one also count as nearest. */
-const START_SLACK_M = 25;
-/** Names of objects mis-tagged as railway stations. */
-const NOT_A_STATION = /汽车站$/;
 /** Same-name places closer than this are one station. */
 const SAME_STATION_M = 2000;
 
-const PLACE_KIND: Record<string, StationKind | undefined> = {
-  station: 'station',
-  halt: 'station',
-  junction: 'junction',
-  service_station: 'junction',
-  crossover: 'junction',
-};
-
 const round6 = (n: number) => Math.round(n * 1e6) / 1e6;
 
+export { projectOnSegment };
 export class ReleaseError extends Error {
   constructor(message: string) {
     super(message);
     this.name = 'ReleaseError';
   }
-}
-
-/**
- * The point on segment a→b closest to p, as [lon, lat] and its distance in
- * metres, or undefined when that point is an end of the segment. Uses a local
- * flat projection, fine for the few hundred metres of a station.
- */
-export function projectOnSegment(
-  p: [number, number],
-  a: [number, number],
-  b: [number, number],
-): { point: [number, number]; distance: number } | undefined {
-  const k = Math.cos((p[1] * Math.PI) / 180);
-  const ax = (a[0] - p[0]) * k;
-  const ay = a[1] - p[1];
-  const dx = (b[0] - a[0]) * k;
-  const dy = b[1] - a[1];
-  const len2 = dx * dx + dy * dy;
-  if (!len2) return undefined;
-  const t = -(ax * dx + ay * dy) / len2;
-  if (t <= 0 || t >= 1) return undefined;
-  const point: [number, number] = [a[0] + t * (b[0] - a[0]), a[1] + t * dy];
-  return { point, distance: haversine(p[0], p[1], point[0], point[1]) };
 }
 
 /**
@@ -198,6 +161,7 @@ export function buildRelease(
   catalog: Catalog,
   paths: PathsFile,
   names: StationsFile = { version: 1, stations: {} },
+  rules: StationRule[] = STATION_RULES,
 ): Release {
   const unconfirmed = catalog.lines.filter(
     (l) => !l.osm?.confirmed || !paths.lines[l.id]?.length,
@@ -271,78 +235,20 @@ export function buildRelease(
     });
   });
 
-  // Stations along the lines. OSM route relations list their stations as
-  // members, which is the most reliable signal: geometry alone cannot tell a
-  // hub whose platforms serve a line from a station the line merely passes.
-  //   1. members of the line's relations within MEMBER_RADIUS_M of its path;
-  //   2. place nodes lying on the path itself;
-  //   3. only for lines whose relations list no stations: places reaching the
-  //      path along the track (see reachesLines).
-  const trackIndex = new TrackNodeIndex(network);
-  const mainTrack = (way: number) => !(network.wayFlags[way]! & WayFlag.Minor);
-  const relationById = new Map(network.relations.map((r) => [r.id, r]));
+  // Stations along the lines are found by the station rules, in order; see
+  // rules.ts. Each adds (or removes) stations on lines.
   const found = new Map<string, { place: RailPlace; lines: Set<number> }>();
-  const add = (place: RailPlace, line: number) => {
-    if (!PLACE_KIND[place.railway] || NOT_A_STATION.test(place.names[0] ?? ''))
-      return;
-    const ref = `${place.osm.type}/${place.osm.id}`;
-    const entry = found.get(ref) ?? { place, lines: new Set<number>() };
-    entry.lines.add(line);
-    found.set(ref, entry);
+  const context: StationContext = {
+    network,
+    catalog,
+    lines,
+    nodeLines,
+    placeByRef,
+    found,
+    trackIndex: new TrackNodeIndex(network),
+    listed: [],
   };
-  /** Lines whose path passes within `radius` of a point. */
-  const linesNear = (lon: number, lat: number, radius: number) => {
-    const near = new Set<number>();
-    for (const { node } of trackIndex.within(lon, lat, radius)) {
-      for (const l of nodeLines.get(node) ?? []) near.add(l);
-    }
-    return near;
-  };
-
-  const withoutMembers = new Set<number>();
-  catalog.lines.forEach((line, index) => {
-    const members = (line.osm!.relations ?? []).flatMap((pin) => [
-      ...(relationById.get(pin.id)?.places ?? []),
-    ]);
-    if (!members.length) withoutMembers.add(index);
-    for (const p of members) {
-      const place = network.places[p]!;
-      if (linesNear(place.lon, place.lat, MEMBER_RADIUS_M).has(index))
-        add(place, index);
-    }
-  });
-
-  for (const place of network.places) {
-    if (place.trackNode !== undefined) {
-      for (const l of nodeLines.get(place.trackNode) ?? []) add(place, l);
-    }
-    if (!withoutMembers.size) continue;
-    for (const l of reachesLines(place))
-      if (withoutMembers.has(l)) add(place, l);
-  }
-
-  /** Lines reached from a place along main track within the reach limits. */
-  function reachesLines(place: RailPlace): Set<number> {
-    let starts: { node: number; cost: number }[];
-    let reach: number;
-    if (place.trackNode !== undefined) {
-      starts = [{ node: place.trackNode, cost: 0 }];
-      reach = ON_TRACK_REACH_M;
-    } else {
-      const near = trackIndex.within(place.lon, place.lat, OFF_TRACK_SEARCH_M);
-      if (!near.length) return new Set();
-      const limit = near[0]!.distance + START_SLACK_M;
-      starts = near
-        .filter((n) => n.distance <= limit)
-        .map((n) => ({ node: n.node, cost: 0 }));
-      reach = OFF_TRACK_REACH_M;
-    }
-    const served = new Set<number>();
-    for (const node of reachable(network, starts, reach, mainTrack).keys()) {
-      for (const l of nodeLines.get(node) ?? []) served.add(l);
-    }
-    return served;
-  }
+  for (const rule of rules) rule(context);
 
   /** The author's names for a station, which replace its OSM name. */
   function approved(
@@ -472,7 +378,8 @@ export function buildRelease(
       continue;
     }
     const kind = PLACE_KIND[place.railway]!;
-    const shown = shownName({ name, kind });
+    // OSM sometimes names a halt `一碗泉站`; the station is called 一碗泉.
+    const shown = shownName({ name: name.replace(/(?<=.{2})站$/, ''), kind });
     const station: ReleaseStation = {
       osm: ref,
       name: shown,

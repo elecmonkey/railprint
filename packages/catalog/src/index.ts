@@ -11,6 +11,7 @@ export {
   type CatalogLine,
   type LineCategory,
   type LineOsm,
+  type LineStations,
   type OsmRef,
   type RelationRef,
 } from './types.ts';

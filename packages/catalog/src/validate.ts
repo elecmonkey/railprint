@@ -6,6 +6,7 @@ import {
   type CatalogLine,
   type LineCategory,
   type LineOsm,
+  type LineStations,
   type OsmRef,
   type RelationRef,
 } from './types.ts';
@@ -33,6 +34,7 @@ const LINE_KEYS = new Set([
   'to',
   'category',
   'osm',
+  'stations',
   'notes',
 ]);
 const OSM_KEYS = new Set([
@@ -51,6 +53,35 @@ export function parseRef(ref: string): { type: 'node' | 'way'; id: number } {
       `Invalid OSM reference "${ref}" (expected node/<id> or way/<id>)`,
     );
   return { type: match[1] as 'node' | 'way', id: Number(match[2]) };
+}
+
+function checkStations(
+  raw: unknown,
+  where: string,
+  problems: string[],
+): LineStations | undefined {
+  if (raw === undefined) return undefined;
+  if (!isRecord(raw)) {
+    problems.push(`${where} must be an object`);
+    return undefined;
+  }
+  const out: LineStations = {};
+  for (const key of Object.keys(raw)) {
+    if (key !== 'add' && key !== 'remove') {
+      problems.push(`${where}.${key} is not a known key`);
+      continue;
+    }
+    const list = raw[key];
+    if (
+      !Array.isArray(list) ||
+      !list.every((r) => typeof r === 'string' && REF.test(r))
+    ) {
+      problems.push(`${where}.${key} must be a list of node/<id> or way/<id>`);
+      continue;
+    }
+    if (list.length) out[key] = list as OsmRef[];
+  }
+  return Object.keys(out).length ? out : undefined;
 }
 
 function checkStringList(
@@ -206,6 +237,7 @@ export function parseCatalog(json: unknown): Catalog {
     }
     const notes = checkStringList(raw.notes, `${label}.notes`, problems);
     const osm = checkOsm(raw.osm, `${label}.osm`, problems);
+    const stations = checkStations(raw.stations, `${label}.stations`, problems);
 
     lines.push({
       id: raw.id,
@@ -215,6 +247,7 @@ export function parseCatalog(json: unknown): Catalog {
       to: raw.to,
       category: raw.category as LineCategory,
       ...(osm && Object.keys(osm).length ? { osm } : {}),
+      ...(stations ? { stations } : {}),
       ...(notes?.length ? { notes } : {}),
     });
   });

@@ -223,3 +223,40 @@ test('gives approved stations their local and Chinese names', () => {
   expect(lines[0]).toMatchObject({ to: '丙', toLang: 'zh-HK' });
   expect(lines[0]).not.toHaveProperty('fromLang');
 });
+
+test('runs station rules as a pipeline and applies catalog curation last', () => {
+  const curated: Catalog = {
+    version: 2,
+    lines: catalog.lines.map((l) =>
+      l.id === 'link'
+        ? { ...l, stations: { add: ['node/1'], remove: ['node/3'] } }
+        : l,
+    ),
+  };
+  // Custom rule runs before curation; curation has the final say.
+  const release = buildRelease(net, curated, paths);
+  const byRef = Object.fromEntries(release.stations.map((s) => [s.osm, s]));
+  expect(byRef['node/1']?.lines).toEqual(['hs', 'link']);
+  // node/3 is still the from-endpoint of link, so endpoints keep it on link;
+  // removing a non-endpoint station takes it off the line completely.
+  const withoutMiddle: Catalog = {
+    version: 2,
+    lines: catalog.lines.map((l) =>
+      l.id === 'hs' ? { ...l, stations: { remove: ['node/3'] } } : l,
+    ),
+  };
+  const removed = buildRelease(net, withoutMiddle, paths);
+  const removedByRef = Object.fromEntries(
+    removed.stations.map((s) => [s.osm, s]),
+  );
+  expect(removedByRef['node/3']?.lines).toEqual(['link']);
+
+  // Passing a custom rule list replaces the default pipeline.
+  const minimal = buildRelease(net, catalog, paths, undefined, []);
+  expect(minimal.stations.map((s) => s.osm)).toEqual([
+    'node/1',
+    'node/3',
+    'node/4',
+    'node/5',
+  ]);
+});
