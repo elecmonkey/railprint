@@ -392,7 +392,9 @@ export function App() {
                 : 'Terrain unavailable'}
             </p>
           ) : null}
-          <div className={styles.corner}>
+          <div
+            className={`${styles.corner} ${known.line || known.station ? styles.underDetails : ''}`}
+          >
             <p className={`${styles.attribution} ${moved ? styles.faded : ''}`}>
               Rail data{' '}
               <a

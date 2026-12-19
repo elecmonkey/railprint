@@ -25,17 +25,13 @@ export function LiquidGlassLayer({
     const el = targetRef.current;
     if (!el || typeof ResizeObserver === 'undefined') return;
     const update = () => {
-      const rect = el.getBoundingClientRect();
-      if (rect.width < 1 || rect.height < 1) return;
+      // Use offsetWidth/offsetHeight (untransformed layout size) so CSS
+      // scale() entrance animations never lock in a shrunken glass map.
+      const width = el.offsetWidth;
+      const height = el.offsetHeight;
+      if (width < 1 || height < 1) return;
       const dark = document.documentElement.dataset.theme === 'dark';
-      setMaps(
-        buildLiquidGlassMaps(
-          rect.width,
-          rect.height,
-          radius ?? rect.height / 2,
-          dark,
-        ),
-      );
+      setMaps(buildLiquidGlassMaps(width, height, radius ?? height / 2, dark));
     };
     update();
     const resize = new ResizeObserver(update);
