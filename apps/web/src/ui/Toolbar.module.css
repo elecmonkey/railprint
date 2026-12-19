@@ -20,11 +20,20 @@
   color: var(--rp-text);
   background: transparent;
   cursor: pointer;
-  transition: background-color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    transform 0.12s ease;
 }
 
-.toolbar button:hover {
+@media (hover: hover) {
+  .toolbar button:hover {
+    background: var(--rp-glass-hover);
+  }
+}
+
+.toolbar button:active {
   background: var(--rp-glass-hover);
+  transform: scale(0.92);
 }
 
 .toolbar button:focus-visible {

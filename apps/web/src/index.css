@@ -13,6 +13,11 @@ body {
   background: var(--rp-background, #0f1519);
 }
 
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
 /* Local names in regional glyph forms; each site loads its own @font-face
    rules via its site chunk (see apps/web/plugins/sites.ts). */
 :lang(zh-HK) {

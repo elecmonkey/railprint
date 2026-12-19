@@ -60,11 +60,20 @@
   background: transparent;
   font-size: 20px !important;
   line-height: 28px;
-  transition: background-color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    transform 0.12s ease;
 }
 
-.close:hover {
+@media (hover: hover) {
+  .close:hover {
+    background: var(--rp-glass-hover);
+  }
+}
+
+.close:active {
   background: var(--rp-glass-hover);
+  transform: scale(0.92);
 }
 
 /* Icon beside the name; the lines below line up under the name. */
@@ -143,12 +152,22 @@
   background: transparent;
   font-size: 12px;
   text-decoration: none;
-  transition: background-color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    transform 0.12s ease;
 }
 
-.actions button:hover,
-.actions a:hover {
+@media (hover: hover) {
+  .actions button:hover,
+  .actions a:hover {
+    background: var(--rp-glass-hover);
+  }
+}
+
+.actions button:active,
+.actions a:active {
   background: var(--rp-glass-hover);
+  transform: scale(0.96);
 }
 
 .back {
@@ -163,7 +182,13 @@
   transition: background-color 0.15s ease;
 }
 
-.back:hover {
+@media (hover: hover) {
+  .back:hover {
+    background: var(--rp-glass-hover);
+  }
+}
+
+.back:active {
   background: var(--rp-glass-hover);
 }
 
@@ -188,8 +213,15 @@
   transition: background-color 0.15s ease;
 }
 
-.links button:hover,
-.stops button:hover {
+@media (hover: hover) {
+  .links button:hover,
+  .stops button:hover {
+    background: var(--rp-glass-hover);
+  }
+}
+
+.links button:active,
+.stops button:active {
   background: var(--rp-glass-hover);
 }
 
