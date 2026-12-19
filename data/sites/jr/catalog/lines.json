@@ -4,6 +4,7 @@
     {
       "id": "北海道新幹線/新青森-新函館北斗",
       "name": "北海道新幹線",
+      "lang": "ja",
       "from": "新青森",
       "to": "新函館北斗",
       "category": "emu",
@@ -16,14 +17,158 @@
             "name": "北海道新幹線"
           }
         ],
-        "confirmed": "2026-12-18",
+        "confirmed": "2026-12-19",
         "fixedRelations": true
-      },
-      "lang": "ja"
+      }
+    },
+    {
+      "id": "東北新幹線/東京-新青森",
+      "name": "東北新幹線",
+      "lang": "ja",
+      "from": "東京",
+      "to": "新青森",
+      "category": "emu",
+      "osm": {
+        "from": "node/11329319854",
+        "to": "node/3921354047",
+        "relations": [
+          {
+            "id": 1860622,
+            "name": "東北新幹線"
+          }
+        ],
+        "confirmed": "2026-12-19",
+        "fixedRelations": true
+      }
+    },
+    {
+      "id": "東海道新幹線/東京-新大阪",
+      "name": "東海道新幹線",
+      "lang": "ja",
+      "from": "東京",
+      "to": "新大阪",
+      "category": "emu",
+      "osm": {
+        "from": "node/11329319855",
+        "to": "node/6641323161",
+        "relations": [
+          {
+            "id": 5263977,
+            "name": "東海道新幹線"
+          }
+        ],
+        "confirmed": "2026-12-19",
+        "fixedRelations": true
+      }
+    },
+    {
+      "id": "上越新幹線/大宮-新潟",
+      "name": "上越新幹線",
+      "lang": "ja",
+      "from": "大宮",
+      "to": "新潟",
+      "category": "emu",
+      "osm": {
+        "from": "node/11002390977",
+        "to": "node/4087367885",
+        "relations": [
+          {
+            "id": 1860557,
+            "name": "上越新幹線"
+          },
+          {
+            "id": 18877841,
+            "name": "上越新幹線"
+          }
+        ],
+        "confirmed": "2026-12-19",
+        "fixedRelations": true
+      }
+    },
+    {
+      "id": "北陸新幹線/高崎-敦賀",
+      "name": "北陸新幹線",
+      "lang": "ja",
+      "from": "高崎",
+      "to": "敦賀",
+      "category": "emu",
+      "osm": {
+        "from": "node/3402288118",
+        "to": "node/12823282271",
+        "relations": [
+          {
+            "id": 1926393,
+            "name": "北陸新幹線"
+          }
+        ],
+        "confirmed": "2026-12-19",
+        "fixedRelations": true
+      }
+    },
+    {
+      "id": "山陽新幹線/新大阪-博多",
+      "name": "山陽新幹線",
+      "lang": "ja",
+      "from": "新大阪",
+      "to": "博多",
+      "category": "emu",
+      "osm": {
+        "from": "node/6641323161",
+        "to": "node/13365956404",
+        "relations": [
+          {
+            "id": 1837932,
+            "name": "山陽新幹線"
+          }
+        ],
+        "confirmed": "2026-12-19",
+        "fixedRelations": true
+      }
+    },
+    {
+      "id": "九州新幹線/博多-鹿児島中央",
+      "name": "九州新幹線",
+      "lang": "ja",
+      "from": "博多",
+      "to": "鹿児島中央",
+      "category": "emu",
+      "osm": {
+        "from": "node/13365956443",
+        "to": "node/5603040079",
+        "relations": [
+          {
+            "id": 1565609,
+            "name": "九州新幹線"
+          }
+        ],
+        "confirmed": "2026-12-19",
+        "fixedRelations": true
+      }
+    },
+    {
+      "id": "西九州新幹線/武雄温泉-長崎",
+      "name": "西九州新幹線",
+      "lang": "ja",
+      "from": "武雄温泉",
+      "to": "長崎",
+      "category": "emu",
+      "osm": {
+        "from": "node/4837988927",
+        "to": "node/7550110002",
+        "relations": [
+          {
+            "id": 7356208,
+            "name": "西九州新幹線"
+          }
+        ],
+        "confirmed": "2026-12-19",
+        "fixedRelations": true
+      }
     },
     {
       "id": "道南いさりび鉄道線/五稜郭-木古内",
       "name": "道南いさりび鉄道線",
+      "lang": "ja",
       "from": "五稜郭",
       "to": "木古内",
       "category": "conventional",
@@ -36,14 +181,14 @@
             "name": "道南いさりび鉄道線"
           }
         ],
-        "confirmed": "2026-12-18",
+        "confirmed": "2026-12-19",
         "fixedRelations": true
-      },
-      "lang": "ja"
+      }
     },
     {
       "id": "函館本線/函館-旭川",
       "name": "函館本線",
+      "lang": "ja",
       "from": "函館",
       "to": "旭川",
       "category": "conventional",
@@ -56,14 +201,14 @@
             "name": "函館本線"
           }
         ],
-        "fixedRelations": true,
-        "confirmed": "2026-12-18"
-      },
-      "lang": "ja"
+        "confirmed": "2026-12-19",
+        "fixedRelations": true
+      }
     },
     {
       "id": "函館本線（藤城支線）/七飯-大沼",
       "name": "函館本線（藤城支線）",
+      "lang": "ja",
       "from": "七飯",
       "to": "大沼",
       "category": "conventional",
@@ -76,15 +221,15 @@
             "name": "函館本線"
           }
         ],
-        "fixedRelations": true,
-        "confirmed": "2026-12-18"
+        "confirmed": "2026-12-19",
+        "fixedRelations": true
       },
-      "notes": ["由七飯-[藤城] 与 [藤城]-大沼 拼接确认，锁定走东侧藤城支线"],
-      "lang": "ja"
+      "notes": ["由七飯-[藤城] 与 [藤城]-大沼 拼接确认，锁定走东侧藤城支线"]
     },
     {
       "id": "函館本線（砂原支線）/大沼-森",
       "name": "函館本線（砂原支線）",
+      "lang": "ja",
       "from": "大沼",
       "to": "森",
       "category": "conventional",
@@ -97,15 +242,15 @@
             "name": "函館本線"
           }
         ],
-        "fixedRelations": true,
-        "confirmed": "2026-12-18"
+        "confirmed": "2026-12-19",
+        "fixedRelations": true
       },
-      "notes": ["由大沼-鹿部 与 鹿部-森 拼接确认，锁定走海侧砂原支线"],
-      "lang": "ja"
+      "notes": ["由大沼-鹿部 与 鹿部-森 拼接确认，锁定走海侧砂原支线"]
     },
     {
       "id": "室蘭本線/長万部-岩見沢",
       "name": "室蘭本線",
+      "lang": "ja",
       "from": "長万部",
       "to": "岩見沢",
       "category": "conventional",
@@ -118,14 +263,14 @@
             "name": "室蘭本線"
           }
         ],
-        "confirmed": "2026-12-18",
+        "confirmed": "2026-12-19",
         "fixedRelations": true
-      },
-      "lang": "ja"
+      }
     },
     {
       "id": "室蘭本線（室蘭支線）/東室蘭-室蘭",
       "name": "室蘭本線（室蘭支線）",
+      "lang": "ja",
       "from": "東室蘭",
       "to": "室蘭",
       "category": "conventional",
@@ -138,14 +283,14 @@
             "name": "Muroran Line (Muroran Branch)"
           }
         ],
-        "confirmed": "2026-12-18",
+        "confirmed": "2026-12-19",
         "fixedRelations": true
-      },
-      "lang": "ja"
+      }
     },
     {
       "id": "札沼線/桑園-北海道医療大学",
       "name": "札沼線",
+      "lang": "ja",
       "from": "桑園",
       "to": "北海道医療大学",
       "category": "conventional",
@@ -158,14 +303,14 @@
             "name": "札沼線"
           }
         ],
-        "confirmed": "2026-12-18",
+        "confirmed": "2026-12-19",
         "fixedRelations": true
-      },
-      "lang": "ja"
+      }
     },
     {
       "id": "日高本線/苫小牧-鵡川",
       "name": "日高本線",
+      "lang": "ja",
       "from": "苫小牧",
       "to": "鵡川",
       "category": "conventional",
@@ -178,14 +323,14 @@
             "name": "日高本線"
           }
         ],
-        "confirmed": "2026-12-18",
+        "confirmed": "2026-12-19",
         "fixedRelations": true
-      },
-      "lang": "ja"
+      }
     },
     {
       "id": "千歳線/沼ノ端-白石",
       "name": "千歳線",
+      "lang": "ja",
       "from": "沼ノ端",
       "to": "白石",
       "category": "conventional",
@@ -198,14 +343,14 @@
             "name": "JR千歳線"
           }
         ],
-        "confirmed": "2026-12-18",
+        "confirmed": "2026-12-19",
         "fixedRelations": true
-      },
-      "lang": "ja"
+      }
     },
     {
       "id": "千歳線（空港支線）/南千歳-新千歳空港",
       "name": "千歳線（空港支線）",
+      "lang": "ja",
       "from": "南千歳",
       "to": "新千歳空港",
       "category": "conventional",
@@ -218,14 +363,14 @@
             "name": "JR千歳線空港支線"
           }
         ],
-        "confirmed": "2026-12-18",
+        "confirmed": "2026-12-19",
         "fixedRelations": true
-      },
-      "lang": "ja"
+      }
     },
     {
       "id": "石勝線/南千歳-新得",
       "name": "石勝線",
+      "lang": "ja",
       "from": "南千歳",
       "to": "新得",
       "category": "conventional",
@@ -238,14 +383,14 @@
             "name": "石勝線"
           }
         ],
-        "confirmed": "2026-12-18",
+        "confirmed": "2026-12-19",
         "fixedRelations": true
-      },
-      "lang": "ja"
+      }
     },
     {
       "id": "根室本線/滝川-富良野",
       "name": "根室本線",
+      "lang": "ja",
       "from": "滝川",
       "to": "富良野",
       "category": "conventional",
@@ -258,14 +403,14 @@
             "name": "根室本線"
           }
         ],
-        "confirmed": "2026-12-18",
+        "confirmed": "2026-12-19",
         "fixedRelations": true
-      },
-      "lang": "ja"
+      }
     },
     {
       "id": "根室本線/新得-根室",
       "name": "根室本線",
+      "lang": "ja",
       "from": "新得",
       "to": "根室",
       "category": "conventional",
@@ -278,14 +423,14 @@
             "name": "根室本線"
           }
         ],
-        "confirmed": "2026-12-18",
+        "confirmed": "2026-12-19",
         "fixedRelations": true
-      },
-      "lang": "ja"
+      }
     },
     {
       "id": "富良野線/富良野-旭川",
       "name": "富良野線",
+      "lang": "ja",
       "from": "富良野",
       "to": "旭川",
       "category": "conventional",
@@ -298,14 +443,14 @@
             "name": "富良野線 (Furano-sen)"
           }
         ],
-        "confirmed": "2026-12-18",
+        "confirmed": "2026-12-19",
         "fixedRelations": true
-      },
-      "lang": "ja"
+      }
     },
     {
       "id": "宗谷本線/旭川-稚内",
       "name": "宗谷本線",
+      "lang": "ja",
       "from": "旭川",
       "to": "稚内",
       "category": "conventional",
@@ -318,14 +463,14 @@
             "name": "宗谷本線"
           }
         ],
-        "confirmed": "2026-12-18",
+        "confirmed": "2026-12-19",
         "fixedRelations": true
-      },
-      "lang": "ja"
+      }
     },
     {
       "id": "石北本線/新旭川-網走",
       "name": "石北本線",
+      "lang": "ja",
       "from": "新旭川",
       "to": "網走",
       "category": "conventional",
@@ -338,14 +483,14 @@
             "name": "石北本線"
           }
         ],
-        "confirmed": "2026-12-18",
+        "confirmed": "2026-12-19",
         "fixedRelations": true
-      },
-      "lang": "ja"
+      }
     },
     {
       "id": "釧網本線/東釧路-網走",
       "name": "釧網本線",
+      "lang": "ja",
       "from": "東釧路",
       "to": "網走",
       "category": "conventional",
@@ -358,10 +503,9 @@
             "name": "釧網本線"
           }
         ],
-        "confirmed": "2026-12-18",
+        "confirmed": "2026-12-19",
         "fixedRelations": true
-      },
-      "lang": "ja"
+      }
     }
   ]
 }
