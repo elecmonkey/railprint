@@ -65,31 +65,52 @@
   cursor: pointer;
 }
 
-.close {
+.controls {
   position: absolute;
   z-index: 2;
   top: 10px;
   right: 10px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.control {
+  display: grid;
+  place-items: center;
   width: 28px;
   height: 28px;
   padding: 0;
   border: 0;
   border-radius: 999px;
   background: transparent;
-  font-size: 20px !important;
-  line-height: 28px;
   transition:
     background-color 0.15s ease,
     transform 0.12s ease;
 }
 
+.control svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.close {
+  font-size: 20px !important;
+  line-height: 28px;
+}
+
 @media (hover: hover) {
-  .close:hover {
+  .control:hover {
     background: var(--rp-glass-hover);
   }
 }
 
-.close:active {
+.control:active {
   background: var(--rp-glass-hover);
   transform: scale(0.92);
 }
@@ -99,7 +120,7 @@
   display: grid;
   grid-template-columns: 22px 1fr;
   column-gap: 8px;
-  padding-right: 24px;
+  padding-right: 58px;
 }
 
 .header > :not(.icon) {
@@ -168,41 +189,9 @@
   font-variant-numeric: tabular-nums;
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.actions button,
-.actions a {
-  padding: 4px 11px;
-  border: 1px solid var(--rp-border);
-  border-radius: 999px;
-  color: var(--rp-text);
-  background: transparent;
-  font-size: 12px;
-  text-decoration: none;
-  transition:
-    background-color 0.15s ease,
-    transform 0.12s ease;
-}
-
-@media (hover: hover) {
-  .actions button:hover,
-  .actions a:hover {
-    background: var(--rp-glass-hover);
-  }
-}
-
-.actions button:active,
-.actions a:active {
-  background: var(--rp-glass-hover);
-  transform: scale(0.96);
-}
-
 .back {
   align-self: flex-start;
+  max-width: calc(100% - 58px);
   margin: -4px 0 -4px -6px;
   padding: 2px 8px;
   border: 0;
@@ -210,6 +199,7 @@
   background: transparent;
   color: var(--rp-text-muted) !important;
   font-size: 12px !important;
+  text-align: left;
   transition: background-color 0.15s ease;
 }
 

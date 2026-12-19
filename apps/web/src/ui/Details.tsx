@@ -23,17 +23,17 @@ interface Props {
   onClose: () => void;
 }
 
-const OSM = 'https://www.openstreetmap.org';
-
 /** Side panel for the selected line or station. */
 export function Details(props: Props) {
   const panelRef = useRef<HTMLElement>(null);
-  const { selection, lines, stations, onClose } = props;
+  const { selection, lines, stations, onClose, onFocusLine, onFocusStation } =
+    props;
   const station = selection.station
     ? stations.get(selection.station)
     : undefined;
   const line = selection.line ? lines.get(selection.line) : undefined;
   if (!station && !line) return null;
+  const focusLabel = station ? '定位到车站' : '缩放至线路';
   return (
     <aside
       ref={panelRef}
@@ -42,14 +42,31 @@ export function Details(props: Props) {
       data-covers-map
     >
       <LiquidGlassLayer targetRef={panelRef} radius={20} />
-      <button
-        type="button"
-        className={styles.close}
-        onClick={onClose}
-        aria-label="关闭"
-      >
-        ×
-      </button>
+      <div className={styles.controls}>
+        <button
+          type="button"
+          className={styles.control}
+          onClick={() =>
+            station ? onFocusStation(station) : onFocusLine(line!)
+          }
+          aria-label={focusLabel}
+          title={focusLabel}
+        >
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <circle cx="8" cy="8" r="4" />
+            <path d="M8 1.5v2.5M8 12v2.5M1.5 8H4M12 8h2.5" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          className={`${styles.control} ${styles.close}`}
+          onClick={onClose}
+          aria-label="关闭"
+          title="关闭"
+        >
+          ×
+        </button>
+      </div>
       <div className={styles.scroll}>
         {station ? (
           <StationDetails {...props} station={station} from={line} />
@@ -61,12 +78,7 @@ export function Details(props: Props) {
   );
 }
 
-function LineDetails({
-  data,
-  line,
-  onSelect,
-  onFocusLine,
-}: Props & { line: RenderLine }) {
+function LineDetails({ data, line, onSelect }: Props & { line: RenderLine }) {
   const p = line.properties;
   const stops = lineStops(data, line);
   return (
@@ -95,21 +107,6 @@ function LineDetails({
           </dd>
         </div>
       </dl>
-      <div className={styles.actions}>
-        <button type="button" onClick={() => onFocusLine(line)}>
-          缩放至线路
-        </button>
-        {p.relations.map((r) => (
-          <a
-            key={r.id}
-            href={`${OSM}/relation/${r.id}`}
-            target="_blank"
-            rel="noreferrer"
-          >
-            OSM：<span lang={p.lang}>{r.name}</span>
-          </a>
-        ))}
-      </div>
       <section>
         <h3>沿线车站</h3>
         <ol className={styles.stops}>
@@ -149,7 +146,6 @@ function StationDetails({
   from,
   lines,
   onSelect,
-  onFocusStation,
 }: Props & { station: RenderStation; from: RenderLine | undefined }) {
   const p = station.properties;
   return (
@@ -171,14 +167,6 @@ function StationDetails({
         <h2 lang={p.lang}>{fullName(station)}</h2>
         {p.zh && <p className={styles.route}>{p.zh}</p>}
       </header>
-      <div className={styles.actions}>
-        <button type="button" onClick={() => onFocusStation(station)}>
-          定位到车站
-        </button>
-        <a href={`${OSM}/${p.osm}`} target="_blank" rel="noreferrer">
-          OSM 节点
-        </a>
-      </div>
       <section>
         <h3>经过的线路</h3>
         <ul className={styles.links}>
