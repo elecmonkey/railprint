@@ -1,7 +1,8 @@
+import { useRef } from 'react';
 import type { Hit, RenderLine, RenderStation } from '@railprint/render';
 import { LineIcon, StationIcon } from './Icons';
 import { fullName } from './labels';
-import { glassStyles } from './LiquidGlassLayer';
+import { glassStyles, LiquidGlassLayer } from './LiquidGlassLayer';
 import { Route } from './Route';
 import styles from './Tooltip.module.css';
 
@@ -18,6 +19,7 @@ const OFFSET = 14;
 
 /** Name of what is under the mouse; the detail panel has the rest. */
 export function Tooltip({ hit, x, y, width, height }: Props) {
+  const tipRef = useRef<HTMLDivElement>(null);
   // Open towards the side with room.
   const style = {
     left: x < width - 300 ? x + OFFSET : undefined,
@@ -27,10 +29,12 @@ export function Tooltip({ hit, x, y, width, height }: Props) {
   };
   return (
     <div
+      ref={tipRef}
       className={`${styles.tooltip} ${glassStyles.glass} ${glassStyles.tooltip}`}
       style={style}
       role="tooltip"
     >
+      <LiquidGlassLayer targetRef={tipRef} radius={14} />
       {hit.station ? (
         <StationSummary station={hit.station} />
       ) : (

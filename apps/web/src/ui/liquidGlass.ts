@@ -18,6 +18,9 @@ export interface LiquidGlassMaps {
 /** Refractive index of glass (air = 1.0). */
 const IOR = 1.5;
 
+const CACHE_LIMIT = 48;
+const cache = new Map<string, LiquidGlassMaps>();
+
 /**
  * Convex squircle height profile h(t) = (1 - (1 - t)^4)^(1/4) for t in [0, 1].
  * Smoothly rises from 0 at the outer rim (t = 0) and flattens to slope 0 at
@@ -55,6 +58,16 @@ export function buildLiquidGlassMaps(
   const w = Math.max(1, Math.round(width));
   const h = Math.max(1, Math.round(height));
   if (typeof document === 'undefined') return undefined;
+
+  const r = Math.min(radius, w / 2, h / 2);
+  const key = `${w}x${h}:${Math.round(r)}:${dark ? 1 : 0}`;
+  const cached = cache.get(key);
+  if (cached) {
+    cache.delete(key);
+    cache.set(key, cached);
+    return cached;
+  }
+
   const dispCanvas = document.createElement('canvas');
   dispCanvas.width = w;
   dispCanvas.height = h;
@@ -66,8 +79,6 @@ export function buildLiquidGlassMaps(
   specCanvas.height = h;
   const specCtx = specCanvas.getContext('2d');
   if (!specCtx) return undefined;
-
-  const r = Math.min(radius, w / 2, h / 2);
   // Bezel width and optical glass thickness tuned for compact floating cards.
   const bezel = Math.min(20, r * 0.85, Math.min(w, h) * 0.34);
   const thickness = bezel * 0.9;
@@ -175,11 +186,17 @@ export function buildLiquidGlassMaps(
 
   dispCtx.putImageData(dispImg, 0, 0);
   specCtx.putImageData(specImg, 0, 0);
-  return {
+  const result: LiquidGlassMaps = {
     width: w,
     height: h,
     scale,
     displacementUrl: dispCanvas.toDataURL('image/png'),
     specularUrl: specCanvas.toDataURL('image/png'),
   };
+  if (cache.size >= CACHE_LIMIT) {
+    const oldest = cache.keys().next().value;
+    if (oldest !== undefined) cache.delete(oldest);
+  }
+  cache.set(key, result);
+  return result;
 }
