@@ -134,7 +134,20 @@
   display: inline-block;
   width: 16px;
   height: 3px;
+  margin-top: 8.5px;
   border-radius: 2px;
+}
+
+.lineText {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  column-gap: 8px;
+  min-width: 0;
+}
+
+.lineRoute {
+  white-space: nowrap;
 }
 
 .facts {
@@ -229,6 +242,10 @@
   background: transparent;
   text-align: left;
   transition: background-color 0.15s ease;
+}
+
+.links button {
+  align-items: flex-start;
 }
 
 @media (hover: hover) {

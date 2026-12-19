@@ -206,9 +206,11 @@ function LineRow({ line, onClick }: { line: RenderLine; onClick: () => void }) {
           className={styles.swatch}
           style={{ background: `var(--rp-line-${p.category})` }}
         />
-        <span lang={p.lang}>{p.name}</span>
-        <span className={styles.muted}>
-          <Route line={line} dash="—" />
+        <span className={styles.lineText}>
+          <span lang={p.lang}>{p.name}</span>
+          <span className={`${styles.muted} ${styles.lineRoute}`}>
+            <Route line={line} dash="—" />
+          </span>
         </span>
       </button>
     </li>
